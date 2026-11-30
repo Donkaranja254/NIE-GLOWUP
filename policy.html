@@ -1,0 +1,3742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>House Rules & Location | GlowUp Ruiru</title>
+  <style>
+/* =====================================================================
+   STYLES (colours, fonts, layout) - same in every page of this website.
+   Change the colours in the :root { --primary ... } block just below.
+   ===================================================================== */
+/* ===== GlowUp Ruiru – Beauty & Cosmetology ===== */
+:root {
+  --primary: #c45c8a;
+  --primary-dark: #a3446e;
+  --primary-light: #f8e8ef;
+  --accent: #d4a017;
+  --bg: #fdf8f9;
+  --card: #ffffff;
+  --text: #2d2a2e;
+  --text-muted: #6b6570;
+  --border: #eadde3;
+  --success: #2d9f6f;
+  --danger: #c0392b;
+  --shadow: 0 8px 30px rgba(196, 92, 138, 0.08);
+  --radius: 16px;
+  --star: #f5a623;
+  --wa: #25D366;
+  --wa-hover: #1ebe57;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --primary: #e07aab;
+  --primary-dark: #c45c8a;
+  --primary-light: #3a2a32;
+  --accent: #e0b84a;
+  --bg: #1a1520;
+  --card: #241e2a;
+  --text: #f0e8ec;
+  --text-muted: #a89aa3;
+  --border: #3a3038;
+  --success: #3dba85;
+  --danger: #e05a4e;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --star: #f5a623;
+  --wa: #25D366;
+  --wa-hover: #1ebe57;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ===== Login Page ===== */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--primary-light) 50%, var(--bg) 100%);
+  padding: 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.logo h1 {
+  font-size: 1.9rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.tagline {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.location {
+  font-size: 0.8rem;
+  color: var(--primary);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.role-tabs {
+  display: flex;
+  background: var(--primary-light);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+
+.tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.2s, background 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.form-group input[readonly] {
+  opacity: 0.85;
+  background: var(--primary-light);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nav-brand .logo-icon {
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.user-badge {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-danger-sm {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1.5px solid #f5c6cb;
+  color: var(--danger);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-danger-sm:hover {
+  background: rgba(192, 57, 43, 0.1);
+}
+
+/* Dark mode toggle */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  transition: all 0.2s;
+  color: var(--text);
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* ===== Dashboard ===== */
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 1.9rem;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.date-display {
+  margin-top: 8px;
+  font-weight: 500;
+  color: var(--primary) !important;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 18px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.list-header h2 {
+  margin-bottom: 0;
+}
+
+/* ===== Service Items (Admin) ===== */
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.service-item {
+  background: var(--primary-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.service-item .info h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.service-item .info p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.service-item .price {
+  font-weight: 600;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.service-item .delete-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* ===== Client Grid ===== */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.filter-bar select,
+.filter-bar input[type="text"] {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--card);
+  color: var(--text);
+  min-width: 160px;
+}
+
+.filter-bar input[type="text"] {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-bar input[type="text"]:focus,
+.filter-bar select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.client-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.client-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(196, 92, 138, 0.12);
+}
+
+.client-card .service-type {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.client-card .stylist {
+  font-size: 0.88rem;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.client-card .time-slot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  background: var(--primary-light);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.client-card .price-tag {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.client-card .notes {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Ratings */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.stars {
+  color: var(--star);
+  letter-spacing: 1px;
+}
+
+.rating-count {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.btn-book {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--wa);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-align: center;
+}
+
+.btn-book:hover {
+  background: var(--wa-hover);
+  transform: translateY(-1px);
+}
+
+.btn-rate {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-rate:hover {
+  background: var(--primary-light);
+}
+
+.btn-whatsapp-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  background: var(--wa);
+  color: white !important;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-whatsapp-nav:hover {
+  background: var(--wa-hover);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+/* ===== Welcome Banner ===== */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.welcome-banner h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+
+.welcome-banner p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.welcome-meta {
+  font-size: 0.88rem;
+  background: rgba(255,255,255,0.18);
+  padding: 8px 14px;
+  border-radius: 20px;
+}
+
+/* ===== Info Cards ===== */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.info-icon {
+  font-size: 1.5rem;
+}
+
+.info-card strong {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.info-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ===== Booking items ===== */
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.booking-item:last-child {
+  border-bottom: none;
+}
+
+/* ===== Tips list ===== */
+.tips-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tips-list li {
+  padding: 8px 0 8px 24px;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.tips-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.request-card {
+  border: 2px dashed var(--border);
+}
+
+/* ===== Rating Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.modal h3 {
+  margin-bottom: 6px;
+  font-size: 1.3rem;
+}
+
+.modal p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.star-picker {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star-picker span {
+  color: #ccc;
+  transition: color 0.15s, transform 0.15s;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.star-picker span.active,
+.star-picker span:hover {
+  color: var(--star) !important;
+}
+
+.star-picker span:hover {
+  transform: scale(1.2);
+}
+
+.modal textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 16px;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.modal-actions .btn-cancel {
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+.modal-actions .btn-submit-rate {
+  background: var(--primary);
+  color: white;
+}
+
+/* Sub-tabs (Login / Register) */
+.sub-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sub-tab {
+  flex: 1;
+  padding: 8px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.sub-tab.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.forgot-link {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 0.88rem;
+}
+.forgot-link a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+.forgot-link a:hover {
+  text-decoration: underline;
+}
+.role-tabs {
+  display: flex;
+  background: var(--primary-light);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.role-tabs .tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 6px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+.role-tabs .tab.active {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ===== Mobile Friendly ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-brand {
+    font-size: 1.05rem;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .user-badge {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+  }
+
+  .btn-whatsapp-nav {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+
+  .btn-outline {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+
+  .dashboard {
+    padding: 16px 12px 40px;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .page-header p {
+    font-size: 0.88rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-banner {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-banner h2 {
+    font-size: 1.25rem;
+  }
+
+  .info-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar input[type="text"],
+  .filter-bar select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .client-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 28px 18px;
+  }
+
+  .logo h1 {
+    font-size: 1.55rem;
+  }
+
+  .role-tabs .tab {
+    font-size: 0.78rem;
+    padding: 9px 4px;
+  }
+
+  .service-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .modal {
+    padding: 20px 16px;
+    margin: 12px;
+  }
+
+  .star-picker span {
+    font-size: 1.8rem;
+  }
+
+  .booking-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Touch-friendly */
+button, .btn-book, .btn-rate, .tab, .sub-tab, a.btn-whatsapp-nav {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.theme-toggle {
+  min-height: 40px;
+  min-width: 40px;
+}
+
+input, select, textarea {
+  font-size: 16px !important; /* prevents iOS zoom on focus */
+}
+
+/* ===== Student Availability Calendar ===== */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cal-month-label {
+  font-weight: 600;
+  min-width: 140px;
+  text-align: center;
+  font-size: 1rem;
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  min-height: 36px;
+}
+.cal-hint {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 16px;
+}
+.cal-empty-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: var(--primary-light);
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+}
+.student-calendar {
+  user-select: none;
+}
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.cal-weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--primary-light);
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  position: relative;
+  min-height: 42px;
+}
+.cal-day:hover:not(.empty):not(.past) {
+  border-color: var(--primary);
+  transform: scale(1.04);
+}
+.cal-day.empty {
+  background: transparent;
+  cursor: default;
+}
+.cal-day.past {
+  opacity: 0.45;
+  cursor: default;
+}
+.cal-day.today {
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.cal-day.has-free {
+  background: rgba(46, 160, 110, 0.18);
+  border-color: var(--success);
+}
+.cal-day.has-free .cal-day-num {
+  color: var(--success);
+  font-weight: 600;
+}
+.cal-day-num {
+  font-size: 0.9rem;
+}
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+  margin-top: 2px;
+}
+
+@media (max-width: 500px) {
+  .cal-day {
+    min-height: 36px;
+    border-radius: 8px;
+  }
+  .cal-day-num {
+    font-size: 0.8rem;
+  }
+  .calendar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+
+/* ===== GlowUp AI Assistant Floating Widget ===== */
+.ai-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(196, 92, 138, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(196, 92, 138, 0.45);
+}
+
+.ai-fab-badge {
+  background: var(--accent);
+  color: #1a1520;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 8px;
+  text-transform: uppercase;
+}
+
+.ai-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 22px;
+  width: 360px;
+  max-width: calc(100vw - 28px);
+  height: 490px;
+  max-height: calc(100vh - 110px);
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.24);
+  z-index: 1100;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-panel.open {
+  display: flex;
+  animation: aiSlideUp 0.22s ease-out;
+}
+
+@keyframes aiSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.ai-header h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.02rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ai-header span {
+  font-size: 0.74rem;
+  opacity: 0.9;
+}
+
+.ai-close {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg);
+}
+
+.ai-msg {
+  max-width: 86%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.ai-msg.bot {
+  align-self: flex-start;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-msg.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-msg .ai-action-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ai-chips {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  scrollbar-width: none;
+}
+
+.ai-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-chip {
+  white-space: nowrap;
+  padding: 6px 11px;
+  min-height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ai-chip:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
+.ai-input-row input {
+  flex: 1;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.88rem !important;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.ai-input-row input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.ai-send-btn {
+  padding: 0 14px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ai-send-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 480px) {
+  .ai-fab {
+    bottom: 14px;
+    right: 14px;
+    padding: 10px 15px;
+    font-size: 0.84rem;
+  }
+  .ai-panel {
+    right: 10px;
+    left: 10px;
+    width: auto;
+    bottom: 70px;
+    height: 440px;
+  }
+}
+
+/* ===== Toast notifications ===== */
+.toast-container {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  width: min(420px, calc(100vw - 24px));
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success {
+  border-left: 4px solid var(--success);
+}
+
+.toast-error {
+  border-left: 4px solid var(--danger);
+}
+
+.toast-msg {
+  flex: 1;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* ===== AI typing indicator ===== */
+.ai-typing {
+  padding: 12px 16px !important;
+}
+
+.typing-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 14px;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.45;
+  animation: typingBounce 1.1s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+.ai-send-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Subtle interactive polish */
+.client-grid .service-card,
+.services-list .service-item,
+.info-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.client-grid .service-card:hover,
+.services-list .service-item:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary,
+.btn-outline,
+.btn-whatsapp,
+.ai-chip,
+.role-tabs .tab,
+.sub-tab {
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.btn-primary:active,
+.btn-outline:active {
+  transform: scale(0.98);
+}
+
+/* ===== New feature styles ===== */
+.status-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 6px;
+  font-family: 'Poppins', sans-serif;
+}
+.status-available { background: #e6f7ef; color: var(--success); }
+.status-booked { background: #fff3e0; color: #c27803; }
+.status-done { background: var(--primary-light); color: var(--primary-dark); }
+[data-theme="dark"] .status-available { background: #1e3a2f; }
+[data-theme="dark"] .status-booked { background: #3a2e1a; }
+
+.slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.btn-sm-action {
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn-sm-action:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.portfolio-thumbs {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.portfolio-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.portfolio-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.portfolio-preview-item {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+.portfolio-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.portfolio-preview-item .delete-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.no-slots-banner {
+  background: var(--primary-light);
+  border: 1px dashed var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===== ADMIN CONTROL TOWER ===== */
+body.tower{--bg:#0d0a14;--card:#17121f;--text:#f0e8ec;--text-muted:#a89aa3;--border:#2d2438;--primary:#e07aab;--primary-light:#2a1d28;background:radial-gradient(circle at 20% -10%,#2a1a3a 0,#0d0a14 50%)}
+.tower .navbar{background:#120d1a;border-bottom:1px solid var(--border)}
+.tower .card{border:1px solid var(--border);box-shadow:0 0 0 1px rgba(224,122,171,.04),0 10px 30px rgba(0,0,0,.4)}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:#3dba85;border:1px solid #3dba8566;padding:3px 10px;border-radius:99px}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:#3dba85;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.5)}}
+.tw-clock{font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--text-muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#e07aab,#7c9cff)}
+.kpi span{font-size:1.2rem}.kpi b{display:block;font-size:1.8rem;font-family:'Playfair Display',serif}.kpi p{font-size:.75rem;color:var(--text-muted)}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:24px}
+.tw-grid .card h2{font-size:1.05rem;margin-bottom:12px}
+.tw-svg{width:100%;height:auto}.tw-t{font-size:10px;fill:var(--text-muted)}.tw-n{font-size:11px;fill:var(--text);font-weight:600}.tw-big{font-size:26px;font-weight:700;fill:var(--text)}
+.hbar{display:grid;grid-template-columns:110px 1fr 28px;gap:8px;align-items:center;margin-bottom:9px;font-size:.78rem}
+.hb-t{background:#ffffff10;border-radius:99px;height:10px}.hb-f{height:100%;border-radius:99px;transition:width .6s}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.lg{font-size:.85rem;margin:4px 0}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.tw-empty{color:var(--text-muted);font-size:.88rem}
+.alert-row{padding:9px 12px;border-radius:10px;margin-bottom:8px;font-size:.85rem;border-left:4px solid}
+.alert-row.warn{background:#f5a62318;border-color:#f5a623}.alert-row.bad{background:#e05a4e18;border-color:#e05a4e}.alert-row.info{background:#7c9cff18;border-color:#7c9cff}.alert-row.ok{background:#3dba8518;border-color:#3dba85}
+.board-row{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}.board-row span:nth-child(2){flex:1}.medal{width:26px;text-align:center}
+.tw-scroll{overflow-x:auto}.tw-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.tw-table th{text-align:left;color:var(--text-muted);font-weight:500;padding:8px;border-bottom:1px solid var(--border)}.tw-table td{padding:9px 8px;border-bottom:1px solid var(--border)}
+.tw-act{white-space:nowrap}.tw-act .btn-sm-action{margin-right:4px}
+.tw-search{background:#ffffff0d;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;font:inherit;font-size:.85rem}
+.status-done{background:#7c9cff22;color:#7c9cff}
+.ai-chip{cursor:pointer}
+.cloud-pill{position:fixed;left:12px;bottom:12px;z-index:60;font-size:.72rem;padding:5px 12px;border-radius:99px;background:var(--card);border:1px solid var(--border);color:var(--text-muted);box-shadow:var(--shadow)}
+.cloud-pill[data-s="ok"]{color:var(--success)}.cloud-pill[data-s="off"]{color:var(--danger)}
+
+/* ===== ADMIN v2: range, trends, heatmap, calendar, announcements, alerts ===== */
+.muted{color:var(--text-muted)}.mini{font-family:Poppins;font-size:.82rem;font-weight:500;color:var(--text-muted);margin:6px 0}
+.range-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:.85rem}
+.range-bar button,.seg button{background:#ffffff0d;border:1px solid var(--border);color:var(--text);padding:6px 14px;border-radius:99px;font:inherit;font-size:.8rem;cursor:pointer}
+.range-bar button.active,.seg button.active{background:var(--primary);border-color:var(--primary);color:#1a1520;font-weight:600}
+.range-custom{display:inline-flex;gap:6px;align-items:center}.range-custom input{background:#ffffff0d;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font:inherit;font-size:.8rem}
+.range-label{margin-left:auto;color:var(--text-muted);font-size:.8rem}.seg{display:flex;gap:6px}
+.kpi small{display:block;font-size:.72rem;margin-top:3px;color:var(--text-muted)}.kpi small.up{color:#3dba85}.kpi small.down{color:#e05a4e}
+.heat{display:grid;gap:3px;min-width:420px;font-size:.62rem;align-items:center}
+.heat-h{color:var(--text-muted);text-align:center;font-weight:400}.heat-d{color:var(--text-muted);font-weight:500;font-size:.72rem}
+.heat-c{aspect-ratio:1;border-radius:5px;background:#ffffff0a;display:flex;align-items:center;justify-content:center;color:#1a1520;font-weight:600}
+.acal-head,.acal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.acal-head span{text-align:center;font-size:.7rem;color:var(--text-muted);padding:4px 0}
+.acal-day{min-height:50px;border:1px solid var(--border);border-radius:9px;padding:4px 6px;cursor:pointer;position:relative;font-size:.78rem}
+.acal-day:hover{border-color:var(--primary)}.acal-day.today{border-color:#7c9cff}.acal-day.sel{background:var(--primary-light);border-color:var(--primary)}
+.acal-day em{position:absolute;right:5px;top:3px;font-style:normal;font-size:.68rem;font-weight:600;color:var(--primary)}
+.acal-dots{display:flex;gap:3px;margin-top:6px}.acal-dots u,.acal-key u{display:inline-block;width:7px;height:7px;border-radius:50%}.acal-key{font-size:.72rem;color:var(--text-muted);margin-top:8px}.acal-key u{margin:0 4px 0 8px}
+.tl{max-height:380px;overflow-y:auto}.tl-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:.85rem}.tl-i{width:26px;text-align:center}
+.bell-btn{position:relative;background:none;border:1px solid var(--border);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;color:var(--text)}
+.bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#e05a4e;color:#fff;font-size:.65rem;font-weight:600;align-items:center;justify-content:center;padding:0 4px}
+.alert-panel{position:fixed;top:64px;right:14px;z-index:70;width:min(360px,calc(100vw - 28px));max-height:70vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.ap-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ann{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;margin-bottom:10px;font-size:.9rem;border-left:5px solid}
+.ann button{background:none;border:none;font-size:1.3rem;line-height:1;cursor:pointer;color:inherit;opacity:.6}
+.ann-info{background:#e8f0ff;border-color:#4d79e6;color:#1c3a7a}.ann-warn{background:#fff4e0;border-color:#f5a623;color:#7a4a00}.ann-promo{background:#e6f7ee;border-color:#2d9f6f;color:#14573a}
+[data-theme="dark"] .ann-info{background:#1c2a4a;color:#cfdcff}[data-theme="dark"] .ann-warn{background:#3d2d10;color:#ffd99a}[data-theme="dark"] .ann-promo{background:#12372a;color:#a8efcc}
+
+.status-requested { background: #fff8e1; color: #a06a00; }
+[data-theme="dark"] .status-requested { background: #3a331a; color: #f0c85a; }
+</style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#c45c8a">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">✦</span>
+      <span>GlowUp Ruiru</span>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode">🌙</button>
+      <a href="index.html" class="btn-outline">Home</a>
+    </div>
+  </nav>
+
+  <main class="dashboard" style="max-width:720px;">
+    <header class="page-header">
+      <h1>House rules & location</h1>
+      <p>Real student beauty practice in Ruiru — clear expectations for clients and students.</p>
+    </header>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>📍 Location</h2>
+      <p style="margin:8px 0 12px;">VX25+XJ, Ruiru, Kenya</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">Open in maps for directions:</p>
+      <a class="btn-primary" style="display:inline-block;text-align:center;text-decoration:none;max-width:280px;"
+         href="https://www.google.com/maps/search/?api=1&query=VX25%2BXJ%20Ruiru%20Kenya"
+         target="_blank" rel="noopener">Open map</a>
+      <div style="margin-top:16px;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+        <iframe
+          title="GlowUp Ruiru map"
+          width="100%"
+          height="220"
+          style="border:0;display:block;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=VX25%2BXJ%20Ruiru%20Kenya&z=15&output=embed">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>✨ Cost</h2>
+      <p>Each service is approved by the admin before it is shown, and the admin sets its price: <strong>FREE</strong> or a fixed amount in KES, shown on the slot card. Always confirm details with the student on WhatsApp before you travel.</p>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>📋 For clients</h2>
+      <ul class="tips-list">
+        <li>Book only open slots and message the student on WhatsApp to confirm.</li>
+        <li>Arrive on time (ideally 5–10 minutes early).</li>
+        <li>Bring any items the student asks for (e.g. braids, polish colour).</li>
+        <li>Treat students with respect — this is real training work.</li>
+        <li>Rate honestly after your session to help others choose.</li>
+      </ul>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <h2>💅 For students</h2>
+      <ul class="tips-list">
+        <li>Post only times you can really take a client.</li>
+        <li>Mark slots as <strong>Booked</strong> or <strong>Done</strong> so times are not double-booked.</li>
+        <li>Upload clear photos of your real work (portfolio).</li>
+        <li>Reply to WhatsApp bookings promptly.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>💬 Contact</h2>
+      <p>Salon WhatsApp: <a data-wa-salon href="#" style="color:var(--primary);font-weight:600;"><span data-wa-salon-text>…</span></a></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+/* =====================================================================
+   SHARED CODE (storage, login, bookings, admin tools, chat assistant...)
+   This same block sits in every page of this website.
+   Tip: use Ctrl+F and search for any heading below to jump to that part:
+   - Helpers
+   - Settings (salon contact WhatsApp, editable by admin)
+   - Follows, audit log, booking & reminder helpers (shared)
+   - bookings: timing, expiry, reminders
+   - phone notifications (work while the app/page is open or installed)
+   - Install the website as a phone app + turn on alerts
+   - Per-slot approval + pricing (admin decides)
+   - Toast notifications (interactive feedback)
+   - ONLINE DATABASE (Supabase)
+   - Database migrations (localStorage schema versioning)
+   - Remember me (students & admin stay logged in on this device)
+   - Dark Mode
+   - Logout
+   - Login Page Logic
+   - STUDENT: Add Service / Free slot (only own)
+   - STUDENT: Render only MY services
+   - CLIENT: Render services
+   - BOOKINGS: client requests -> student accepts / declines -> slot locks
+   - Client: My bookings
+   - Student: requests waiting + upcoming
+   - Follow a student or a service; get told when a new slot opens
+   - Alerts on this phone (bookings, reminders, new slots)
+   - Ratings Modal
+   - STUDENT: Availability Calendar
+   - GlowUp AI Assistant (Role-Aware Smart Helper)
+   - announcement banner
+   ===================================================================== */
+// ===== GlowUp Ruiru – PUBLIC SITE (clients & students) =====
+const SITE = 'public';
+
+const STORAGE_KEY = 'glowup_ruiru_services';
+const USERS_KEY = 'glowup_ruiru_users';
+const BOOKINGS_KEY = 'glowup_ruiru_bookings';
+const RATINGS_KEY = 'glowup_ruiru_ratings';
+const DB_VERSION_KEY = 'glowup_ruiru_db_version';
+const ANN_KEY = 'glowup_ruiru_announcements';
+
+
+// Typical duration in minutes (helps students set realistic end times)
+const SERVICE_DURATION_MIN = {
+  'Hair Braiding': 180,
+  'Hair Styling / Blowdry': 60,
+  'Locs / Dreadlocks': 150,
+  'Manicure': 45,
+  'Pedicure': 60,
+  'Gel Nails': 90,
+  'Facial Treatment': 60,
+  'Makeup Application': 75,
+  'Waxing': 30,
+  'Eyebrow Threading': 20,
+  'Massage / Spa': 60,
+  'Shaving for Men': 30,
+  'Other': 60
+};
+
+function addMinutesToTime(timeStr, minutes) {
+  if (!timeStr) return '';
+  const [h, m] = timeStr.split(':').map(Number);
+  const total = h * 60 + m + minutes;
+  const nh = Math.floor(total / 60) % 24;
+  const nm = total % 60;
+  return String(nh).padStart(2, '0') + ':' + String(nm).padStart(2, '0');
+}
+
+function applyDurationPreset() {
+  const typeEl = document.getElementById('serviceType');
+  const startEl = document.getElementById('startTime');
+  const endEl = document.getElementById('endTime');
+  if (!typeEl || !startEl || !endEl) return;
+  const mins = SERVICE_DURATION_MIN[typeEl.value];
+  if (!mins) return;
+  if (!startEl.value) {
+    const now = new Date();
+    startEl.value = String(now.getHours()).padStart(2, '0') + ':' + String(Math.ceil(now.getMinutes() / 5) * 5 % 60).padStart(2, '0');
+  }
+  endEl.value = addMinutesToTime(startEl.value, mins);
+  const hint = document.getElementById('durationHint');
+  if (hint) hint.textContent = 'Suggested duration: about ' + (mins >= 60 ? (mins / 60) + ' hr' : mins + ' min');
+}
+
+function getUserByPhone(phone) {
+  return getUsers().find(u => u.phone === phone);
+}
+
+function updateUser(phone, patch) {
+  const users = getUsers();
+  const i = users.findIndex(u => u.phone === phone);
+  if (i < 0) return;
+  users[i] = { ...users[i], ...patch };
+  saveUsers(users);
+}
+
+function getPortfolio(phone) {
+  const u = getUserByPhone(phone);
+  return (u && Array.isArray(u.portfolio)) ? u.portfolio.slice(0, 3) : [];
+}
+
+function portfolioHtml(phone, studentName) {
+  const photos = getPortfolio(phone);
+  if (!photos.length) return '';
+  return `<div class="portfolio-thumbs">${photos.map((src, i) =>
+    `<img src="${src}" alt="${escapeHtml(studentName)} work ${i + 1}" class="portfolio-thumb" loading="lazy">`
+  ).join('')}</div>`;
+}
+
+// ---------- Helpers ----------
+function cleanPhone(raw) {
+  let n = (raw || '').replace(/\D/g, '');
+  if (n.startsWith('0')) n = '254' + n.slice(1);
+  if (n.startsWith('7') && n.length === 9) n = '254' + n;
+  if (n.startsWith('254') === false && n.length === 10 && n.startsWith('07')) n = '254' + n.slice(1);
+  return n;
+}
+
+function formatPhone(num) {
+  if (!num) return '';
+  if (String(num).startsWith('254') && String(num).length === 12) {
+    return '0' + num.slice(3, 6) + ' ' + num.slice(6, 9) + ' ' + num.slice(9);
+  }
+  return num;
+}
+
+function formatTime(t) {
+  if (!t) return '';
+  const [h, m] = t.split(':');
+  const hour = parseInt(h, 10);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const h12 = hour % 12 || 12;
+  return `${h12}:${m} ${ampm}`;
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ---------- Settings (salon contact WhatsApp, editable by admin) ----------
+const SETTINGS_KEY = 'glowup_ruiru_settings';
+// Valid Kenyan mobile in international form: 2547XXXXXXXX or 25410XXXXXXX / 25411XXXXXXX (12 digits)
+const isValidKePhone = n => /^254(7\d{8}|1[01]\d{7})$/.test(String(n || ''));
+function getSetting(id) {
+  try { return (JSON.parse(localStorage.getItem(SETTINGS_KEY)) || []).find(x => x && x.id === id) || null; } catch { return null; }
+}
+function saveSetting(rec) {
+  let list = []; try { list = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || []; } catch { list = []; }
+  list = list.filter(x => x && x.id !== rec.id); list.push(rec);
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(list));
+  cloudQueue();
+}
+// The salon/admin WhatsApp the public sees. Set by the admin on the dashboard; empty if not set or invalid.
+function getSalonWhatsapp() {
+  const s = getSetting('contact');
+  const n = s && s.phone ? s.phone : cleanPhone((typeof window !== 'undefined' && window.GLOWUP_ADMIN_CONTACT) || '');
+  return isValidKePhone(n) ? n : '';
+}
+function waLink(phone, text) { return 'https://wa.me/' + phone + (text ? '?text=' + encodeURIComponent(text) : ''); }
+// ---------- Follows, audit log, booking & reminder helpers (shared) ----------
+const FOLLOWS_KEY = 'glowup_ruiru_follows';
+const LOGS_KEY = 'glowup_ruiru_logs';
+const BOOKING_HOLD_HOURS = 12; // a request that nobody answers releases the slot after this long
+function _readList(k) { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } }
+const getFollows = () => _readList(FOLLOWS_KEY);
+function saveFollows(l) { localStorage.setItem(FOLLOWS_KEY, JSON.stringify(l)); cloudQueue(); }
+const getLogs = () => _readList(LOGS_KEY);
+function saveLogs(l) { localStorage.setItem(LOGS_KEY, JSON.stringify(l)); cloudQueue(); }
+
+// Who is the logged-in admin, and are they the main admin or a helper?
+function currentAdminRecord() {
+  if (sessionStorage.getItem('role') !== 'admin') return null;
+  const ph = sessionStorage.getItem('phone');
+  return getUsers().find(u => u.role === 'admin' && u.phone === ph) || null;
+}
+function isMainAdmin() { const u = currentAdminRecord(); return !!u && u.adminLevel !== 'helper'; }
+
+// Audit log: who did what, when. Entries are only ever added, never edited from the app.
+let _logSeq = 0;
+function logActivity(action, detail) {
+  try {
+    const role = sessionStorage.getItem('role') || 'guest';
+    const l = getLogs();
+    l.unshift({
+      id: Date.now() * 1000 + ((_logSeq++) % 1000),
+      at: new Date().toISOString(),
+      by: sessionStorage.getItem('fullName') || 'Unknown',
+      byPhone: sessionStorage.getItem('phone') || '',
+      role: role === 'admin' ? (isMainAdmin() ? 'main admin' : 'helper admin') : role,
+      action,
+      detail: String(detail || '').slice(0, 300)
+    });
+    saveLogs(l);
+  } catch (e) {}
+}
+
+// ----- bookings: timing, expiry, reminders -----
+const bookingStartMs = b => (b && b.date && b.startTime) ? new Date(b.date + 'T' + b.startTime + ':00').getTime() : 0;
+function whenText(b) { return (b.date ? formatServiceDate(b.date) + ', ' : '') + formatTime(b.startTime) + ' – ' + formatTime(b.endTime); }
+const BOOKING_STATUS = {
+  pending: ['⏳ Waiting for student', 'status-requested'],
+  confirmed: ['✅ Confirmed', 'status-available'],
+  declined: ['❌ Declined', 'status-booked'],
+  cancelled: ['Cancelled', 'status-booked'],
+  expired: ['Expired (no reply)', 'status-booked'],
+  completed: ['✔ Completed', 'status-done']
+};
+const bookingStatusOf = b => (b && b.status) || 'legacy';
+function bookingPill(b) {
+  const st = bookingStatusOf(b), m = BOOKING_STATUS[st] || ['💬 Sent on WhatsApp', 'status-done'];
+  return `<span class="status-pill ${m[1]}">${m[0]}</span>`;
+}
+
+// A request nobody answered in BOOKING_HOLD_HOURS lets go of the slot, so it is never stuck.
+function expireStaleRequests() {
+  const now = Date.now(), lim = BOOKING_HOLD_HOURS * 36e5;
+  const services = getServices(), bookings = getBookings();
+  let sc = false, bc = false;
+  services.forEach(s => {
+    if (s.status === 'requested' && now - new Date(s.requestedAt || 0).getTime() > lim) {
+      delete s.bookingId; delete s.requestedBy; delete s.requestedAt; s.status = 'available'; sc = true;
+    }
+  });
+  bookings.forEach(b => {
+    if (b.status === 'pending' && now - new Date(b.requestedAt || b.bookedAt || 0).getTime() > lim) { b.status = 'expired'; bc = true; }
+  });
+  if (sc) saveServices(services);
+  if (bc) saveBookings(bookings);
+  return sc || bc;
+}
+
+// Reminder windows: "day" = within 24h before the start, "h2" = within 2h before the start.
+function reminderStage(b) {
+  if (!b || b.status !== 'confirmed') return null;
+  const start = bookingStartMs(b); if (!start) return null;
+  const ms = start - Date.now();
+  if (ms < -2 * 36e5) return null;
+  if (ms <= 2 * 36e5) return 'h2';
+  if (ms <= 24 * 36e5) return 'day';
+  return null;
+}
+const reminderSent = (b, stage, toRole) => !!(b.reminders && b.reminders[stage + '_' + toRole]);
+function reminderText(b, toRole) {
+  const stage = reminderStage(b) || 'day';
+  const lead = stage === 'h2' ? 'in about 2 hours' : 'coming up soon';
+  if (toRole === 'client') {
+    return `Hello ${b.clientName}! ⏰ Reminder from GlowUp Ruiru: your ${b.serviceType} with ${b.studentName} is ${lead}.\n` +
+      `📅 ${whenText(b)}\n💰 ${priceText(b.price)}\n📍 VX25+XJ, Ruiru\nPlease reply if you can't make it. See you soon! ✨`;
+  }
+  return `Hello ${b.studentName}! ⏰ Reminder: ${b.clientName} (${formatPhone(b.clientPhone)}) is booked for ${b.serviceType} ${lead}.\n` +
+    `📅 ${whenText(b)}\n💰 ${priceText(b.price)}\n📍 VX25+XJ, Ruiru`;
+}
+function sendReminder(id, toRole) {
+  const bl = getBookings(), b = bl.find(x => x.id === id);
+  if (!b) return;
+  const stage = reminderStage(b) || 'day';
+  const phone = toRole === 'client' ? b.clientPhone : b.studentPhone;
+  if (!phone || String(phone).length < 11) { showToast('No valid WhatsApp number for that person', 'error'); return; }
+  window.open(waLink(phone, reminderText(b, toRole)), '_blank');
+  b.reminders = b.reminders || {};
+  b.reminders[stage + '_' + toRole] = new Date().toISOString();
+  saveBookings(bl);
+  logActivity('reminder_sent', `${stage === 'h2' ? '2-hour' : 'Day-before'} reminder to ${toRole} — ${b.serviceType} (${b.clientName} / ${b.studentName})`);
+  cloudRerender();
+}
+
+// ----- phone notifications (work while the app/page is open or installed) -----
+function notifyDevice(title, body, tag, url) {
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+    const opts = { body, tag, icon: 'icon-192.png', badge: 'icon-192.png', data: { url: url || 'index.html' } };
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(r => r ? r.showNotification(title, opts) : new Notification(title, opts)).catch(() => { try { new Notification(title, opts); } catch (e) {} });
+    } else new Notification(title, opts);
+    return true;
+  } catch (e) { return false; }
+}
+
+// ---------- Install the website as a phone app + turn on alerts ----------
+let _installEvt = null;
+function renderAppBar() {
+  if (typeof document === 'undefined' || !document.body) return;
+  if (/report\.html$/.test(location.pathname)) return;
+  const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  const ua = (navigator.userAgent || '');
+  const ios = /iphone|ipad|ipod/i.test(ua) && !window.MSStream;
+  const off = Number(localStorage.getItem('glowup_bar_off') || 0) > Date.now();
+  const role = sessionStorage.getItem('role');
+  const canAlerts = (role === 'student' || role === 'client') && ('Notification' in window) && Notification.permission === 'default';
+  const canInstall = !standalone && (!!_installEvt || ios);
+  let bar = document.getElementById('appBar');
+  if (off || (!canInstall && !canAlerts)) { if (bar && bar.remove) bar.remove(); return; }
+  if (!document.getElementById('appBarCss')) {
+    const st = document.createElement('style'); st.id = 'appBarCss';
+    st.textContent = '#appBar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;width:calc(100% - 24px);max-width:520px;z-index:70;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card,#fff);color:var(--text,#2d2a2e);border:1px solid var(--border,#eadde3);border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:.86rem}#appBar span{flex:1 1 160px}#appBar button{border:0;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer;background:var(--primary,#c45c8a);color:#fff}#appBar button.x{background:transparent;color:var(--text-muted,#6b6570);padding:4px 8px}';
+    document.head.appendChild(st);
+  }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'appBar'; document.body.appendChild(bar); }
+  bar.innerHTML = '<span>' + (canInstall ? '📲 Add GlowUp to your home screen' : '') + (canInstall && canAlerts ? ' · ' : '') + (canAlerts ? '🔔 Get booking alerts' : '') + '</span>' +
+    (canInstall ? '<button type="button" onclick="appInstall()">Install</button>' : '') +
+    (canAlerts ? '<button type="button" onclick="appEnableAlerts()">Turn on alerts</button>' : '') +
+    '<button type="button" class="x" onclick="appBarDismiss()" aria-label="Hide">✕</button>';
+}
+function appInstall() {
+  if (_installEvt) {
+    _installEvt.prompt();
+    _installEvt.userChoice.then(() => { _installEvt = null; renderAppBar(); }).catch(() => {});
+  } else {
+    alert('To install on iPhone: tap the Share button in Safari, then "Add to Home Screen".');
+  }
+}
+function appEnableAlerts() {
+  if (!('Notification' in window)) return;
+  Notification.requestPermission().then(p => {
+    renderAppBar();
+    if (p === 'granted') { showToast('Alerts are on'); if (typeof checkDeviceAlerts === 'function') checkDeviceAlerts(); }
+  });
+}
+function appBarDismiss() {
+  localStorage.setItem('glowup_bar_off', String(Date.now() + 7 * 864e5));
+  const bar = document.getElementById('appBar'); if (bar && bar.remove) bar.remove();
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); _installEvt = e; renderAppBar(); });
+  window.addEventListener('appinstalled', () => { _installEvt = null; renderAppBar(); });
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAppBar); else renderAppBar();
+}
+
+function getServices() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+function saveServices(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  cloudQueue();
+}
+function getUsers() {
+  try {
+    const main = JSON.parse(localStorage.getItem(USERS_KEY));
+    if (main && main.length) return main;
+    const bak = JSON.parse(localStorage.getItem(USERS_KEY + '_backup'));
+    if (bak && bak.length && localStorage.getItem(USERS_KEY) === null) { localStorage.setItem(USERS_KEY, JSON.stringify(bak)); return bak; }
+    return main || [];
+  } catch { return []; }
+}
+function saveUsers(list) {
+  const j = JSON.stringify(list);
+  localStorage.setItem(USERS_KEY, j);
+  localStorage.setItem(USERS_KEY + '_backup', j);
+  cloudQueue();
+}
+function getBookings() {
+  try { return JSON.parse(localStorage.getItem(BOOKINGS_KEY)) || []; }
+  catch { return []; }
+}
+function saveBookings(list) {
+  localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list));
+  cloudQueue();
+}
+function getRatings() {
+  try { return JSON.parse(localStorage.getItem(RATINGS_KEY)) || []; }
+  catch { return []; }
+}
+function getAnnouncements() {
+  try { return JSON.parse(localStorage.getItem(ANN_KEY)) || []; } catch { return []; }
+}
+function saveAnnouncements(list) {
+  localStorage.setItem(ANN_KEY, JSON.stringify(list));
+  cloudQueue();
+}
+
+// ---------- Per-slot approval + pricing (admin decides) ----------
+// approval: 'pending' (new post) | 'approved' | 'rejected'. Older slots with no field count as approved.
+const slotApproval = s => s.approval || 'approved';
+const slotIsLive = s => slotApproval(s) === 'approved';
+const slotIsPaid = s => s.free === false && Number(s.price) > 0;
+function priceText(amount) { return Number(amount) > 0 ? 'KES ' + Number(amount).toLocaleString('en-KE') : 'FREE'; }
+function slotPriceText(s) { return slotIsPaid(s) ? priceText(s.price) : 'FREE'; }
+function slotPriceColor(s) { return slotIsPaid(s) ? 'var(--primary)' : 'var(--success)'; }
+function saveRatings(list) {
+  localStorage.setItem(RATINGS_KEY, JSON.stringify(list));
+  cloudQueue();
+}
+
+function getStudentRating(studentName) {
+  const ratings = getRatings().filter(r => r.studentName === studentName);
+  if (ratings.length === 0) return { avg: 0, count: 0 };
+  const sum = ratings.reduce((a, r) => a + r.stars, 0);
+  return { avg: sum / ratings.length, count: ratings.length };
+}
+
+function starsHtml(avg, count) {
+  if (count === 0) {
+    return `<div class="rating-row"><span class="stars">☆☆☆☆☆</span> <span class="rating-count">No ratings yet</span></div>`;
+  }
+  const full = Math.round(avg);
+  let s = '';
+  for (let i = 1; i <= 5; i++) s += i <= full ? '★' : '☆';
+  return `<div class="rating-row"><span class="stars">${s}</span> <span class="rating-count">${avg.toFixed(1)} (${count})</span></div>`;
+}
+
+// ---------- Toast notifications (interactive feedback) ----------
+function showToast(message, type = 'success') {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = 'toast toast-' + type;
+  toast.innerHTML = `<span class="toast-msg">${escapeHtml(message)}</span><button class="toast-close" aria-label="Close">×</button>`;
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+  const remove = () => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 280);
+  };
+  toast.querySelector('.toast-close').onclick = remove;
+  setTimeout(remove, 3400);
+}
+
+// =====================================================================
+// ---------- ONLINE DATABASE (Supabase) ----------
+// Works per-record so two phones saving at once don't overwrite each other.
+// If config.js is left empty the app simply stays "this device only".
+// =====================================================================
+const CLOUD = window.GLOWUP_CLOUD || {};
+const CLOUD_ON = !!(CLOUD.url && CLOUD.key && /^https?:/.test(CLOUD.url));
+const CLOUD_KEYS = { users: USERS_KEY, services: STORAGE_KEY, bookings: BOOKINGS_KEY, ratings: RATINGS_KEY, announcements: ANN_KEY, settings: SETTINGS_KEY, follows: FOLLOWS_KEY, logs: LOGS_KEY };
+const CLOUD_INIT = 'glowup_cloud_init', CLOUD_SNAP = 'glowup_cloud_snap_';
+let cloudChain = Promise.resolve(), cloudTimer = null;
+
+function cloudStatus(state) {
+  if (!CLOUD_ON || typeof document === 'undefined' || !document.body) return;
+  let el = document.getElementById('cloudPill');
+  if (!el) { el = document.createElement('div'); el.id = 'cloudPill'; el.className = 'cloud-pill'; document.body.appendChild(el); }
+  el.dataset.s = state;
+  el.textContent = state === 'ok' ? '☁ Synced' : state === 'busy' ? '☁ Syncing…' : '☁ Offline — will sync';
+}
+const cloudHash = str => { let x = 5381; for (let i = 0; i < str.length; i++) x = ((x << 5) + x + str.charCodeAt(i)) | 0; return x + ':' + str.length; };
+const cloudId = (coll, r) => coll === 'users' ? r.role + ':' + r.phone : String(r.id);
+const cloudRead = coll => { try { const l = JSON.parse(localStorage.getItem(CLOUD_KEYS[coll]) || '[]') || []; return coll === 'users' ? l.filter(u => u.role !== 'admin') : l; } catch { return []; } };
+
+async function cloudRest(method, qs, body) {
+  const headers = { apikey: CLOUD.key, 'Content-Type': 'application/json' };
+  if (CLOUD.key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + CLOUD.key;
+  if (method === 'POST') headers.Prefer = 'resolution=merge-duplicates,return=minimal';
+  const json = body ? JSON.stringify(body) : undefined;
+  const r = await fetch(CLOUD.url.replace(/\/$/, '') + '/rest/v1/records' + qs, { method, headers, body: json, keepalive: !!json && json.length < 60000 });
+  if (!r.ok) throw new Error(method + ' ' + r.status + ' ' + (await r.text()));
+  return method === 'GET' ? r.json() : null;
+}
+async function cloudPullAll() {
+  let rows = [], o = 0;
+  for (;;) {
+    const part = await cloudRest('GET', '?select=coll,id,data&order=coll.asc,id.asc&limit=1000&offset=' + o);
+    rows = rows.concat(part); if (part.length < 1000) return rows; o += 1000;
+  }
+}
+async function doFlush() {
+  for (const coll of Object.keys(CLOUD_KEYS)) {
+    const snap = JSON.parse(localStorage.getItem(CLOUD_SNAP + coll) || '{}'), cur = {}, up = [];
+    cloudRead(coll).forEach(r => { const id = cloudId(coll, r); cur[id] = cloudHash(JSON.stringify(r)); if (snap[id] !== cur[id]) up.push({ coll, id, data: r, updated_at: new Date().toISOString() }); });
+    const del = Object.keys(snap).filter(id => !(id in cur));
+    for (let i = 0; i < up.length; i += 20) await cloudRest('POST', '?on_conflict=coll,id', up.slice(i, i + 20));
+    for (let i = 0; i < del.length; i += 40) await cloudRest('DELETE', '?coll=eq.' + coll + '&id=in.' + encodeURIComponent('(' + del.slice(i, i + 40).map(d => '"' + d + '"').join(',') + ')'));
+    localStorage.setItem(CLOUD_SNAP + coll, JSON.stringify(cur));
+  }
+  return false;
+}
+function cloudApply(rows) {
+  let changed = false;
+  const sorters = { users: (a, b) => (a.createdAt || '').localeCompare(b.createdAt || ''), services: (a, b) => (b.createdAt || '').localeCompare(a.createdAt || '') || b.id - a.id, bookings: (a, b) => b.id - a.id, ratings: (a, b) => b.id - a.id, announcements: (a, b) => b.id - a.id, settings: (a, b) => String(a.id).localeCompare(String(b.id)), follows: (a, b) => b.id - a.id, logs: (a, b) => b.id - a.id };
+  const me = sessionStorage.getItem('phone') || '';
+  Object.keys(CLOUD_KEYS).forEach(coll => {
+    if (coll === 'logs') return; // public devices never download the admin audit log
+    const list = rows.filter(r => r.coll === coll && !(coll === 'users' && r.data && r.data.role === 'admin') &&
+      !(coll === 'bookings' && r.data && r.data.clientPhone !== me && r.data.studentPhone !== me) &&
+      !(coll === 'follows' && r.data && r.data.clientPhone !== me)).map(r => r.data).sort(sorters[coll]);
+    const txt = JSON.stringify(list), snap = {};
+    list.forEach(r => snap[cloudId(coll, r)] = cloudHash(JSON.stringify(r)));
+    if (localStorage.getItem(CLOUD_KEYS[coll]) !== txt) changed = true;
+    localStorage.setItem(CLOUD_KEYS[coll], txt);
+    if (coll === 'users') localStorage.setItem(USERS_KEY + '_backup', txt);
+    localStorage.setItem(CLOUD_SNAP + coll, JSON.stringify(snap));
+  });
+  return changed;
+}
+async function doSync() {
+  const first = !localStorage.getItem(CLOUD_INIT);
+  let rows;
+  if (first) {
+    rows = await cloudPullAll();
+    if (!rows.length) { await doFlush(); localStorage.setItem(CLOUD_INIT, '1'); return false; } // empty cloud: adopt this device's data
+  } else { await doFlush(); rows = await cloudPullAll(); }
+  const changed = cloudApply(rows);
+  localStorage.setItem(CLOUD_INIT, '1');
+  return changed;
+}
+function cloudRun(fn) {
+  cloudStatus('busy');
+  cloudChain = cloudChain.then(fn).then(r => { cloudStatus('ok'); return r; }, e => { console.warn('[GlowUp cloud]', e); cloudStatus('off'); return false; });
+  return cloudChain;
+}
+function cloudQueue() { if (!CLOUD_ON) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(() => cloudRun(doFlush), 400); }
+function cloudFlushNow() { if (!CLOUD_ON) return Promise.resolve(); clearTimeout(cloudTimer); return cloudRun(doFlush); }
+function cloudSync() { return CLOUD_ON ? cloudRun(doSync) : Promise.resolve(false); }
+function cloudRerender() {
+  ['reconcileMyBookings', 'applyContactLinks', 'applyAdminLock', 'renderAdminDashboard', 'renderStudentList', 'showMyRating', 'renderStudentCalendar', 'renderPortfolioPreview', 'renderClientList', 'renderMyBookings', 'renderStudentBookings', 'renderFollows', 'renderAnnouncementBanner', 'checkDeviceAlerts']
+    .forEach(n => { if (typeof window[n] === 'function') try { window[n](); } catch (e) {} });
+}
+if (CLOUD_ON && typeof document !== 'undefined') {
+  const poll = () => cloudSync().then(ch => { if (ch) cloudRerender(); });
+  poll();
+  setInterval(() => { if (!document.hidden) poll(); }, 15000);
+  window.addEventListener('online', poll);
+}
+
+// =====================================================================
+// ---------- Database migrations (localStorage schema versioning) ----------
+// =====================================================================
+// Each migration runs once, in order, when the stored version is lower.
+// Add a new object at the end when you change stored data shape or need a one-time cleanup.
+const DB_MIGRATIONS = [
+  {
+    version: 1,
+    name: 'init_empty_collections',
+    up() {
+      if (localStorage.getItem(STORAGE_KEY) === null) saveServices([]);
+      if (localStorage.getItem(USERS_KEY) === null) saveUsers([]);
+      if (localStorage.getItem(BOOKINGS_KEY) === null) saveBookings([]);
+      if (localStorage.getItem(RATINGS_KEY) === null) saveRatings([]);
+    }
+  },
+  {
+    version: 2,
+    destructive: true,
+    name: 'remove_all_demo_and_seeded_data',
+    up() {
+      // Wipe listings — only real students add services from here on
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(BOOKINGS_KEY);
+      localStorage.removeItem(RATINGS_KEY);
+      saveServices([]);
+      saveBookings([]);
+      saveRatings([]);
+      // Drop old one-off flags
+      [
+        'glowup_ruiru_seeded_v1',
+        'glowup_ruiru_seeded_v2',
+        'glowup_ruiru_real_only_v1',
+        'glowup_ruiru_real_only_v2'
+      ].forEach(k => localStorage.removeItem(k));
+    }
+  },
+  {
+    version: 3,
+    name: 'normalize_service_records',
+    up() {
+      // Ensure every service has required fields; drop invalid rows
+      const services = getServices().filter(s =>
+        s && s.id && s.studentName && s.serviceType && s.startTime && s.endTime
+      ).map(s => ({
+        id: s.id,
+        studentName: String(s.studentName),
+        studentPhone: s.studentPhone || s.whatsapp || '',
+        serviceType: String(s.serviceType),
+        date: s.date || new Date().toISOString().slice(0, 10),
+        startTime: s.startTime,
+        endTime: s.endTime,
+        price: 0,
+        free: true,
+        whatsapp: s.whatsapp || s.studentPhone || '',
+        notes: s.notes || '',
+        createdAt: s.createdAt || new Date().toISOString()
+      }));
+      saveServices(services);
+
+      // Normalize users (real accounts only)
+      const users = getUsers().filter(u => u && u.role && u.phone).map(u => ({
+        role: u.role,
+        firstName: u.firstName || '',
+        lastName: u.lastName || '',
+        fullName: u.fullName || [u.firstName, u.lastName].filter(Boolean).join(' ') || 'User',
+        phone: cleanPhone(String(u.phone)),
+        password: u.password || '',
+        createdAt: u.createdAt || new Date().toISOString()
+      }));
+      saveUsers(users);
+    }
+  },
+  {
+    version: 4,
+    destructive: true,
+    name: 'force_empty_listings_real_only',
+    up() {
+      // Clean slate: no auto slots — only students post real availability
+      saveServices([]);
+      saveBookings([]);
+      saveRatings([]);
+    }
+  },
+  {
+    version: 5,
+    name: 'add_status_portfolio_approval',
+    up() {
+      const services = getServices().map(s => ({
+        ...s,
+        status: s.status || 'available'
+      }));
+      saveServices(services);
+      const users = getUsers().map(u => ({
+        ...u,
+        approved: u.approved !== false,
+        portfolio: Array.isArray(u.portfolio) ? u.portfolio.slice(0, 3) : []
+      }));
+      saveUsers(users);
+    }
+  },
+  {
+    version: 6,
+    destructive: true,
+    name: 'wipe_leftover_demo_keep_admin',
+    up() {
+      saveServices([]); saveBookings([]); saveRatings([]);
+      saveUsers(getUsers().filter(u => u.role === 'admin'));
+    }
+  }
+];
+
+function getDbVersion() {
+  const v = parseInt(localStorage.getItem(DB_VERSION_KEY) || '0', 10);
+  return Number.isFinite(v) ? v : 0;
+}
+
+function setDbVersion(v) {
+  localStorage.setItem(DB_VERSION_KEY, String(v));
+}
+
+function runMigrations() {
+  let current = getDbVersion();
+  const pending = DB_MIGRATIONS
+    .filter(m => m.version > current)
+    .sort((a, b) => a.version - b.version);
+
+  pending.forEach(m => {
+    try {
+      if (CLOUD_ON && m.destructive) { setDbVersion(m.version); current = m.version; return; }
+      m.up();
+      current = m.version;
+      setDbVersion(current);
+    } catch (err) {
+      console.error('[GlowUp] Migration failed:', m.name, err);
+      // Stop further migrations so we don't leave a half-applied chain
+      throw err;
+    }
+  });
+}
+
+// Run migrations immediately when the script loads
+try {
+  runMigrations();
+} catch (e) {
+  console.error('[GlowUp] Could not finish migrations', e);
+}
+
+// ---------- Remember me (students & admin stay logged in on this device) ----------
+const REMEMBER_KEY = 'glowup_ruiru_remember';
+function rememberLogin(role, fullName, phone) {
+  localStorage.setItem(REMEMBER_KEY, JSON.stringify({ role, fullName, phone }));
+}
+(function restoreSession() {
+  try {
+    if (!sessionStorage.getItem('role')) {
+      const r = JSON.parse(localStorage.getItem(REMEMBER_KEY));
+      if (r && (r.role === 'student' || r.role === 'client') && r.phone && getUsers().some(u => u.phone === r.phone && u.role === r.role)) {
+        sessionStorage.setItem('role', r.role);
+        sessionStorage.setItem('fullName', r.fullName);
+        sessionStorage.setItem('phone', r.phone);
+      } else if (r) localStorage.removeItem(REMEMBER_KEY);
+    }
+    // Already logged in? skip the login page
+    const onLogin = /(^|\/)(index\.html)?$/.test(location.pathname);
+    const role = sessionStorage.getItem('role');
+    if (onLogin && role && localStorage.getItem(REMEMBER_KEY)) {
+      location.replace(role === 'student' ? 'student.html' : 'client.html');
+    }
+  } catch (e) {}
+  // ask the browser not to delete our saved data when storage is low
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+})();
+
+// ---------- Dark Mode ----------
+function initTheme() {
+  const saved = localStorage.getItem('glowup_theme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('glowup_theme', next);
+  updateThemeIcon(next);
+}
+function updateThemeIcon(theme) {
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+// ---------- Logout ----------
+function logout() {
+  sessionStorage.clear();
+  localStorage.removeItem(REMEMBER_KEY);
+  window.location.href = 'index.html';
+}
+
+
+const $ = id => document.getElementById(id);
+const todayISO = () => new Date().toISOString().slice(0, 10);
+function dayISO(off) { const d = new Date(); d.setDate(d.getDate() + off); return d.toISOString().slice(0, 10); }
+const PAL = ['#e07aab', '#7c9cff', '#3dba85', '#f5a623', '#b78cff', '#4fd1d9', '#ff8a65'];
+
+function svgBars(items, h) {
+  if (!items.length) return '<p class="tw-empty">No data yet</p>';
+  const max = Math.max(...items.map(i => i[1]), 1);
+  return '<div class="hbars">' + items.map((i, k) =>
+    `<div class="hbar"><span class="hb-l">${escapeHtml(i[0])}</span><div class="hb-t"><div class="hb-f" style="width:${Math.max(4, i[1] / max * 100)}%;background:${PAL[k % PAL.length]}"></div></div><b>${i[1]}</b></div>`).join('') + '</div>';
+}
+function svgColumns(items) {
+  const max = Math.max(...items.map(i => i[1]), 1), W = 320, H = 150, bw = W / items.length;
+  return `<svg viewBox="0 0 ${W} ${H + 24}" class="tw-svg">` + items.map((i, k) => {
+    const bh = i[1] / max * H, x = k * bw + 6;
+    return `<rect x="${x}" y="${H - bh}" width="${bw - 12}" height="${Math.max(bh, 2)}" rx="5" fill="${i[2] || PAL[0]}"><title>${i[0]}: ${i[1]}</title></rect>
+    <text x="${x + (bw - 12) / 2}" y="${H - bh - 5}" text-anchor="middle" class="tw-n">${i[1] || ''}</text>
+    <text x="${x + (bw - 12) / 2}" y="${H + 16}" text-anchor="middle" class="tw-t">${i[0]}</text>`;
+  }).join('') + '</svg>';
+}
+function svgLine(vals, labels) {
+  const W = 320, H = 150, max = Math.max(...vals, 1), st = W / (vals.length - 1 || 1);
+  const pts = vals.map((v, i) => [i * st, H - v / max * (H - 14) - 4]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  return `<svg viewBox="-6 0 ${W + 12} ${H + 24}" class="tw-svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e07aab" stop-opacity=".45"/><stop offset="1" stop-color="#e07aab" stop-opacity="0"/></linearGradient></defs>
+  <path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#lg)"/><path d="${d}" fill="none" stroke="#e07aab" stroke-width="2.5"/>
+  ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e07aab"><title>${labels[i]}: ${vals[i]}</title></circle><text x="${p[0]}" y="${H + 16}" text-anchor="middle" class="tw-t">${labels[i]}</text>`).join('')}</svg>`;
+}
+function svgDonut(parts) {
+  const tot = parts.reduce((a, p) => a + p[1], 0);
+  if (!tot) return '<p class="tw-empty">No slots yet</p>';
+  let off = 0; const R = 50, C = 2 * Math.PI * R;
+  const rings = parts.map(p => { const l = p[1] / tot * C; const e = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${p[2]}" stroke-width="22" stroke-dasharray="${l} ${C - l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`; off += l; return e; }).join('');
+  return `<div class="donut-wrap"><svg viewBox="0 0 140 140" width="140">${rings}<text x="70" y="75" text-anchor="middle" class="tw-big">${tot}</text></svg><div>${parts.map(p => `<p class="lg"><i style="background:${p[2]}"></i>${p[0]} <b>${p[1]}</b></p>`).join('')}</div></div>`;
+}
+
+
+// ---------- Login Page Logic ----------
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Role tabs
+  const tabs = document.querySelectorAll('.role-tabs .tab');
+  if (tabs.length) {
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const role = tab.dataset.role;
+        const clientForm = document.getElementById('clientForm');
+        const studentSec = document.getElementById('studentSection');
+        const adminSec = document.getElementById('adminSection');
+        if (clientForm) clientForm.style.display = role === 'client' ? 'block' : 'none';
+        if (studentSec) studentSec.style.display = role === 'student' ? 'block' : 'none';
+        if (adminSec) adminSec.style.display = role === 'admin' ? 'block' : 'none';
+      });
+    });
+  }
+
+  // --- CLIENT ---
+  const clientForm = document.getElementById('clientForm');
+  if (clientForm) {
+    clientForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const first = document.getElementById('cFirstName').value.trim();
+      const last = document.getElementById('cLastName').value.trim();
+      const phone = cleanPhone(document.getElementById('cPhone').value);
+      if (!first || !last || phone.length < 12) {
+        alert('Please enter valid first name, last name and phone.');
+        return;
+      }
+      sessionStorage.setItem('role', 'client');
+      sessionStorage.setItem('fullName', first + ' ' + last);
+      sessionStorage.setItem('firstName', first);
+      sessionStorage.setItem('phone', phone);
+      window.location.href = 'client.html';
+    });
+  }
+
+  // --- STUDENT LOGIN (accounts are created by the admin) ---
+  const sLoginForm = document.getElementById('studentLoginForm');
+  if (sLoginForm) {
+    sLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await cloudSync();
+      const raw = document.getElementById('sLoginPhone').value.trim();
+      const pass = document.getElementById('sLoginPass').value;
+      const norm = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const phone = cleanPhone(raw);
+      const students = getUsers().filter(u => u.role === 'student');
+      const matches = students.filter(u =>
+        (phone.length >= 12 && u.phone === phone) ||
+        (u.admission && norm(u.admission) === norm(raw)) ||
+        norm(u.fullName) === norm(raw));
+      if (!matches.length) {
+        alert('No student account found. Your account is created by the admin — please ask the admin.');
+        return;
+      }
+      const user = matches.find(u => u.password === pass);
+      if (!user) {
+        alert('Wrong password. Ask the admin if you need it reset.');
+        return;
+      }
+      if (user.approved === false) {
+        alert('Your account is disabled. Please contact the admin.');
+        return;
+      }
+
+      rememberLogin('student', user.fullName, user.phone);
+      sessionStorage.setItem('role', 'student');
+      sessionStorage.setItem('fullName', user.fullName);
+      sessionStorage.setItem('phone', user.phone);
+      window.location.href = 'student.html';
+    });
+  }
+
+});
+
+// ---------- STUDENT: Add Service / Free slot (only own) ----------
+const addForm = document.getElementById('addServiceForm');
+if (addForm) {
+  addForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (sessionStorage.getItem('role') !== 'student') return;
+
+    const studentName = sessionStorage.getItem('fullName');
+    const whatsapp = sessionStorage.getItem('phone');
+    const me = getUserByPhone(whatsapp);
+    if (me && me.approved === false) {
+      showToast('Your account is not approved yet. Contact admin.', 'error');
+      return;
+    }
+
+    const serviceType = document.getElementById('serviceType').value;
+    const startTime = document.getElementById('startTime').value;
+    const endTime = document.getElementById('endTime').value;
+    const notes = document.getElementById('notes').value.trim();
+    const serviceDateEl = document.getElementById('serviceDate');
+    const serviceDate = serviceDateEl ? serviceDateEl.value : new Date().toISOString().slice(0, 10);
+
+    if (!serviceDate) {
+      showToast('Please select a date.', 'error');
+      return;
+    }
+    if (startTime >= endTime) {
+      showToast('End time must be after start time.', 'error');
+      return;
+    }
+
+    const services = getServices();
+    services.unshift({
+      id: Date.now(),
+      studentName,
+      studentPhone: whatsapp,
+      serviceType,
+      date: serviceDate,
+      startTime,
+      endTime,
+      price: 0,
+      free: true,
+      approval: 'pending',
+      whatsapp,
+      notes,
+      status: 'available',
+      createdAt: new Date().toISOString()
+    });
+    saveServices(services);
+
+    document.getElementById('serviceType').value = '';
+    document.getElementById('startTime').value = '';
+    document.getElementById('endTime').value = '';
+    document.getElementById('notes').value = '';
+    const hint = document.getElementById('durationHint');
+    if (hint) hint.textContent = '';
+
+    renderStudentList();
+    if (typeof renderStudentCalendar === 'function') renderStudentCalendar();
+    showToast('Service submitted! Clients will see it once the admin approves it and sets the price.');
+  });
+
+  // Duration presets
+  document.getElementById('serviceType')?.addEventListener('change', applyDurationPreset);
+  document.getElementById('startTime')?.addEventListener('change', applyDurationPreset);
+}
+
+// ---------- STUDENT: Render only MY services ----------
+function formatServiceDate(d) {
+  if (!d) return 'Today';
+  try {
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  } catch {
+    return d;
+  }
+}
+
+function renderStudentList() {
+  const container = document.getElementById('servicesList');
+  if (!container) return;
+
+  const myPhone = sessionStorage.getItem('phone');
+  let services = getServices().filter(s => s.whatsapp === myPhone || s.studentPhone === myPhone);
+
+  // Sort by date then start time (upcoming first)
+  services.sort((a, b) => {
+    const da = a.date || '';
+    const db = b.date || '';
+    if (da !== db) return da.localeCompare(db);
+    return (a.startTime || '').localeCompare(b.startTime || '');
+  });
+
+  if (services.length === 0) {
+    container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No free slots yet. Pick a <strong>date</strong> (or click a day on the calendar), choose a <strong>service</strong>, set <strong>from–until</strong> times, then tap <strong>Save Free Slot</strong>.</p>';
+    return;
+  }
+
+  container.innerHTML = services.map(s => {
+    const st = s.status || 'available';
+    const ap = slotApproval(s), live = ap === 'approved';
+    const statusLabel = ap === 'pending' ? 'Awaiting approval' : ap === 'rejected' ? 'Rejected' : st === 'requested' ? 'Request waiting' : st === 'booked' ? 'Booked' : st === 'done' ? 'Done' : 'Available';
+    const statusClass = ap !== 'approved' ? 'status-booked' : st === 'requested' ? 'status-requested' : st === 'booked' ? 'status-booked' : st === 'done' ? 'status-done' : 'status-available';
+    const priceHtml = ap === 'pending' ? '<div class="price" style="color:var(--text-muted);font-size:.8rem;">Price set by admin</div>' : ap === 'rejected' ? '<div class="price" style="color:var(--text-muted);font-size:.8rem;">Not published</div>' : `<div class="price" style="color:${slotPriceColor(s)};">${slotPriceText(s)}</div>`;
+    return `
+    <div class="service-item">
+      <div class="info">
+        <h4>${escapeHtml(s.serviceType)} <span class="status-pill ${statusClass}">${statusLabel}</span></h4>
+        <p>📅 ${formatServiceDate(s.date)}</p>
+        <p>⏰ ${formatTime(s.startTime)} – ${formatTime(s.endTime)}</p>
+        ${s.notes ? `<p style="font-style:italic;">${escapeHtml(s.notes)}</p>` : ''}
+        ${live ? `<div class="slot-actions">
+          ${st === 'requested' && s.bookingId ? `<button type="button" class="btn-sm-action" onclick="respondBooking(${s.bookingId}, true)">✅ Accept</button> <button type="button" class="btn-sm-action" onclick="respondBooking(${s.bookingId}, false)">❌ Decline</button>` : ''}
+          ${st !== 'booked' && st !== 'requested' ? `<button type="button" class="btn-sm-action" onclick="setSlotStatus(${s.id},'booked')">Mark Booked</button>` : ''}
+          ${st !== 'done' && st !== 'requested' ? `<button type="button" class="btn-sm-action" onclick="setSlotStatus(${s.id},'done')">Mark Done</button>` : ''}
+          ${st !== 'available' ? `<button type="button" class="btn-sm-action" onclick="setSlotStatus(${s.id},'available')">Reopen</button>` : ''}
+          <button type="button" class="btn-sm-action" onclick="shareSlot(${s.id})">Share</button>
+        </div>` : ''}
+      </div>
+      <div style="text-align:right;">
+        ${priceHtml}
+        <button class="delete-btn" onclick="deleteMyService(${s.id})" title="Delete">×</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setSlotStatus(id, status) {
+  const myPhone = sessionStorage.getItem('phone');
+  const services = getServices();
+  const item = services.find(s => s.id === id);
+  if (!item || (item.whatsapp !== myPhone && item.studentPhone !== myPhone)) {
+    showToast('You can only update your own slots.', 'error');
+    return;
+  }
+  if (item.bookingId && (status === 'available' || status === 'done')) {
+    const bl = getBookings(), bk = bl.find(x => x.id === item.bookingId);
+    if (bk && (bk.status === 'pending' || bk.status === 'confirmed')) {
+      bk.status = status === 'done' ? 'completed' : 'cancelled';
+      if (status !== 'done') { bk.cancelledBy = 'student'; bk.cancelledAt = new Date().toISOString(); }
+      saveBookings(bl);
+      logActivity(status === 'done' ? 'booking_completed' : 'booking_cancelled', `${item.studentName} marked ${item.serviceType} ${status === 'done' ? 'done' : 'open again'} (${bk.clientName})`);
+    }
+    if (status === 'available') { delete item.bookingId; delete item.requestedBy; delete item.requestedAt; }
+  }
+  item.status = status;
+  saveServices(services);
+  renderStudentList();
+  if (typeof renderStudentBookings === 'function') renderStudentBookings();
+  if (typeof renderStudentCalendar === 'function') renderStudentCalendar();
+  showToast('Slot marked as ' + status);
+}
+
+function shareSlot(id) {
+  const s = getServices().find(x => x.id === id);
+  if (!s) return;
+  if (!slotIsLive(s)) { showToast('This service is not approved yet.', 'error'); return; }
+  const text =
+    `GlowUp Ruiru – ${slotIsPaid(s) ? 'Open slot' : 'Free slot'}!\n` +
+    `✨ ${s.serviceType}\n` +
+    `💰 ${slotPriceText(s)}\n` +
+    `📅 ${formatServiceDate(s.date)}\n` +
+    `🕐 ${formatTime(s.startTime)} – ${formatTime(s.endTime)}\n` +
+    `📍 VX25+XJ, Ruiru\n` +
+    `Book me on the GlowUp Ruiru app, or WhatsApp: https://wa.me/${s.whatsapp || s.studentPhone}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Slot text copied — paste in your group')).catch(() => {
+      prompt('Copy this message:', text);
+    });
+  } else {
+    prompt('Copy this message:', text);
+  }
+}
+
+function cancelBookingsForSlots(slotIds) {
+  const bl = getBookings(); let ch = false;
+  bl.forEach(b => { if (slotIds.includes(b.serviceId) && (b.status === 'pending' || b.status === 'confirmed')) { b.status = 'cancelled'; b.cancelledBy = 'student'; b.cancelledAt = new Date().toISOString(); ch = true; } });
+  if (ch) saveBookings(bl);
+}
+function deleteMyService(id) {
+  const myPhone = sessionStorage.getItem('phone');
+  const services = getServices();
+  const item = services.find(s => s.id === id);
+  if (!item || (item.whatsapp !== myPhone && item.studentPhone !== myPhone)) {
+    showToast('You can only delete your own free slots.', 'error');
+    return;
+  }
+  if (!confirm('Delete this free slot?' + (item.bookingId ? ' Its booking will be cancelled.' : ''))) return;
+  cancelBookingsForSlots([id]);
+  saveServices(services.filter(s => s.id !== id));
+  renderStudentList();
+  if (typeof renderStudentCalendar === 'function') renderStudentCalendar();
+  showToast('Slot deleted');
+}
+
+function clearMyServices() {
+  if (!confirm('Clear all YOUR free slots only?')) return;
+  const myPhone = sessionStorage.getItem('phone');
+  const mineIds = getServices().filter(s => s.whatsapp === myPhone || s.studentPhone === myPhone).map(s => s.id);
+  cancelBookingsForSlots(mineIds);
+  const services = getServices().filter(s => s.whatsapp !== myPhone && s.studentPhone !== myPhone);
+  saveServices(services);
+  renderStudentList();
+  if (typeof renderStudentCalendar === 'function') renderStudentCalendar();
+  showToast('Your slots cleared');
+}
+
+function showMyRating() {
+  const box = document.getElementById('myRatingBox');
+  if (!box) return;
+  const name = sessionStorage.getItem('fullName');
+  const r = getStudentRating(name);
+  box.innerHTML = `<strong>My Rating</strong><br>${starsHtml(r.avg, r.count)}`;
+}
+
+// ---------- CLIENT: Render services ----------
+function renderClientList() {
+  expireStaleRequests();
+  const container = document.getElementById('clientServicesList');
+  const emptyState = document.getElementById('emptyState');
+  if (!container) return;
+
+  let services = getServices();
+  const filter = document.getElementById('filterService')?.value || '';
+  const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
+  const sortBy = document.getElementById('sortBy')?.value || 'newest';
+
+  // Only open slots from approved students
+  services = services.filter(s => {
+    if ((s.status || 'available') !== 'available') return false;
+    if (!slotIsLive(s)) return false;
+    const phone = s.whatsapp || s.studentPhone;
+    const u = getUserByPhone(phone);
+    if (u && u.approved === false) return false;
+    return true;
+  });
+
+  if (filter) services = services.filter(s => s.serviceType === filter);
+  if (search) {
+    services = services.filter(s =>
+      s.serviceType.toLowerCase().includes(search) ||
+      s.studentName.toLowerCase().includes(search) ||
+      (s.notes || '').toLowerCase().includes(search)
+    );
+  }
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  services = services.filter(s => !s.date || s.date >= todayStr);
+
+  if (sortBy === 'rating') {
+    services.sort((a, b) => {
+      const ra = getStudentRating(a.studentName);
+      const rb = getStudentRating(b.studentName);
+      if (rb.avg !== ra.avg) return rb.avg - ra.avg;
+      return rb.count - ra.count;
+    });
+  } else {
+    services.sort((a, b) => {
+      const da = a.date || todayStr;
+      const db = b.date || todayStr;
+      if (da !== db) return da.localeCompare(db);
+      return (a.startTime || '').localeCompare(b.startTime || '');
+    });
+  }
+
+  const slotEl = document.getElementById('slotCount');
+  if (slotEl) slotEl.textContent = services.length + ' available';
+
+  const noSlotsBanner = document.getElementById('noSlotsBanner');
+  if (services.length === 0) {
+    container.innerHTML = '';
+    if (emptyState) emptyState.style.display = 'block';
+    if (noSlotsBanner) noSlotsBanner.style.display = 'block';
+    return;
+  }
+  if (emptyState) emptyState.style.display = 'none';
+  if (noSlotsBanner) noSlotsBanner.style.display = 'none';
+
+  const newIds = new Set(computeFollowAlerts().map(x => x.id));
+  container.innerHTML = services.map(s => {
+    const rating = getStudentRating(s.studentName);
+    const dateLabel = s.date ? formatServiceDate(s.date) : 'Today';
+    const phone = s.whatsapp || s.studentPhone;
+    return `
+    <div class="client-card">
+      ${newIds.has(s.id) ? '<div class="status-pill status-requested" style="display:inline-block;margin-bottom:6px">🔔 New</div>' : ''}
+      <div class="service-type">${escapeHtml(s.serviceType)}</div>
+      <div class="stylist">by ${escapeHtml(s.studentName)}</div>
+      ${starsHtml(rating.avg, rating.count)}
+      ${portfolioHtml(phone, s.studentName)}
+      <div class="time-slot">
+        <span>📅</span>
+        <span>${dateLabel}</span>
+      </div>
+      <div class="time-slot">
+        <span>🕐</span>
+        <span>${formatTime(s.startTime)} – ${formatTime(s.endTime)}</span>
+      </div>
+      ${s.notes ? `<div class="notes">${escapeHtml(s.notes)}</div>` : ''}
+      <div class="price-tag" style="color:${slotPriceColor(s)};">${slotPriceText(s)}</div>
+      <button class="btn-book" onclick="requestBooking(${s.id})">📅 Request booking</button>
+      <div class="slot-actions" style="margin:8px 0">
+        <button type="button" class="btn-sm-action" data-follow="student" data-val="${escapeHtml(phone)}" data-label="${escapeHtml(s.studentName)}" onclick="toggleFollowEl(this)">${isFollowing('student', phone) ? '★ Following student' : '☆ Follow student'}</button>
+        <button type="button" class="btn-sm-action" data-follow="service" data-val="${escapeHtml(s.serviceType)}" data-label="${escapeHtml(s.serviceType)}" onclick="toggleFollowEl(this)">${isFollowing('service', s.serviceType) ? '★ Following service' : '☆ Follow service'}</button>
+      </div>
+      <button class="btn-rate" onclick='openRatingModal(${JSON.stringify(s.studentName)})'>⭐ Rate Student</button>
+    </div>`;
+  }).join('');
+}
+
+// ---------- BOOKINGS: client requests -> student accepts / declines -> slot locks ----------
+const myPhone = () => sessionStorage.getItem('phone') || '';
+const myRole = () => sessionStorage.getItem('role') || '';
+
+function releaseSlotHold(s) { delete s.bookingId; delete s.requestedBy; delete s.requestedAt; if (s.status === 'requested' || s.status === 'booked') s.status = 'available'; }
+
+async function requestBooking(id) {
+  if (myRole() !== 'client') { showToast('Log in as a client to book.', 'error'); return; }
+  const clientName = sessionStorage.getItem('fullName') || 'Client', clientPhone = myPhone();
+  await cloudSync();                 // get the freshest picture first, so two people can't take the same slot
+  expireStaleRequests();
+  const services = getServices(), s = services.find(x => x.id === id);
+  if (!s || !slotIsLive(s) || (s.status || 'available') !== 'available') {
+    showToast('Sorry — that slot was just taken. Please pick another one.', 'error');
+    renderClientList(); return;
+  }
+  if (!(s.whatsapp || s.studentPhone)) { showToast('No WhatsApp number for this service.', 'error'); return; }
+  if (getBookings().filter(b => b.clientPhone === clientPhone && b.status === 'pending').length >= 3) {
+    showToast('You already have 3 requests waiting. Wait for a reply or cancel one first.', 'error'); return;
+  }
+  const now = new Date().toISOString();
+  const b = {
+    id: Date.now(), serviceId: s.id, serviceType: s.serviceType, studentName: s.studentName,
+    studentPhone: s.whatsapp || s.studentPhone, startTime: s.startTime, endTime: s.endTime, date: s.date || '',
+    price: slotIsPaid(s) ? Number(s.price) : 0, clientName, clientPhone,
+    status: 'pending', requestedAt: now, bookedAt: now
+  };
+  s.status = 'requested'; s.bookingId = b.id; s.requestedBy = clientPhone; s.requestedAt = now;
+  const bl = getBookings(); bl.unshift(b);
+  saveBookings(bl); saveServices(services);
+  logActivity('booking_requested', `${clientName} requested ${s.serviceType} with ${s.studentName} — ${whenText(b)}`);
+  renderClientList(); renderMyBookings();
+  showToast('Request sent! This slot is held for you while the student replies.');
+  await cloudFlushNow(); await cloudSync();
+  if (reconcileMyBookings()) {          // somebody else grabbed it at the exact same moment
+    showToast('Another client requested this slot at the same moment. Please pick another.', 'error');
+    renderClientList(); renderMyBookings();
+  }
+}
+const bookWhatsApp = requestBooking; // older buttons / the chat assistant still call this name
+
+// Client side: drop requests whose slot was taken or removed.
+function reconcileMyBookings() {
+  const me = myPhone(); if (!me) return false;
+  const bl = getBookings(), sv = getServices(); let ch = false;
+  bl.forEach(b => {
+    if (b.clientPhone !== me || b.status !== 'pending') return;
+    const s = sv.find(x => x.id === b.serviceId);
+    if (!s || s.bookingId !== b.id) { b.status = 'cancelled'; b.cancelledBy = 'system'; b.cancelledAt = new Date().toISOString(); ch = true; }
+  });
+  if (ch) saveBookings(bl);
+  return ch;
+}
+
+async function respondBooking(id, accept) {
+  if (myRole() !== 'student') return;
+  await cloudSync(); expireStaleRequests();
+  const bl = getBookings(), b = bl.find(x => x.id === id);
+  if (!b || b.studentPhone !== myPhone()) { showToast('Request not found.', 'error'); return; }
+  if (b.status !== 'pending') { showToast('This request is no longer waiting (' + bookingStatusOf(b) + ').', 'error'); cloudRerender(); return; }
+  const sv = getServices(), s = sv.find(x => x.id === b.serviceId), now = new Date().toISOString();
+  if (accept) {
+    if (!s || s.bookingId !== b.id) {
+      b.status = 'cancelled'; b.cancelledBy = 'system'; b.cancelledAt = now;
+      showToast('That slot was taken or removed, so this request was cancelled.', 'error');
+    } else {
+      b.status = 'confirmed'; b.confirmedAt = now; s.status = 'booked';
+      showToast('Booking confirmed — the slot is locked for ' + b.clientName);
+    }
+  } else {
+    b.status = 'declined'; b.respondedAt = now;
+    if (s && s.bookingId === b.id) releaseSlotHold(s);
+    showToast('Request declined — the slot is open again');
+  }
+  saveBookings(bl); saveServices(sv);
+  logActivity(accept ? 'booking_confirmed' : 'booking_declined', `${b.studentName} ${accept ? 'confirmed' : 'declined'} ${b.serviceType} for ${b.clientName} — ${whenText(b)}`);
+  cloudRerender();
+}
+
+function cancelBooking(id) {
+  const me = myPhone(), bl = getBookings(), b = bl.find(x => x.id === id);
+  if (!b || (b.clientPhone !== me && b.studentPhone !== me)) return;
+  if (b.status !== 'pending' && b.status !== 'confirmed') return;
+  if (!confirm('Cancel this booking? The slot will open up again.')) return;
+  const sv = getServices(), s = sv.find(x => x.id === b.serviceId), now = new Date().toISOString();
+  b.status = 'cancelled'; b.cancelledBy = myRole(); b.cancelledAt = now;
+  if (s && s.bookingId === b.id) releaseSlotHold(s);
+  saveBookings(bl); saveServices(sv);
+  logActivity('booking_cancelled', `${myRole()} cancelled ${b.serviceType} (${b.clientName} / ${b.studentName}) — ${whenText(b)}`);
+  cloudRerender(); showToast('Booking cancelled');
+}
+
+// WhatsApp helpers (opened by a tap, never automatically)
+function messageStudentAbout(id) {
+  const b = getBookings().find(x => x.id === id); if (!b) return;
+  window.open(waLink(b.studentPhone, `Hello ${b.studentName}! 👋 I just requested ${b.serviceType} on GlowUp Ruiru.\n📅 ${whenText(b)}\n💰 ${priceText(b.price)}\nPlease open the app and tap Accept ✅. Thank you! — ${b.clientName}`), '_blank');
+}
+function messageClientConfirmed(id) {
+  const b = getBookings().find(x => x.id === id); if (!b) return;
+  window.open(waLink(b.clientPhone, `Hello ${b.clientName}! ✅ Your ${b.serviceType} with ${b.studentName} is CONFIRMED.\n📅 ${whenText(b)}\n💰 ${priceText(b.price)}\n📍 VX25+XJ, Ruiru\nSee you then! ✨`), '_blank');
+}
+
+// ---------- Client: My bookings ----------
+function renderMyBookings() {
+  const container = document.getElementById('myBookingsList');
+  if (!container) return;
+  expireStaleRequests();
+  const me = myPhone();
+  const mine = getBookings().filter(b => b.clientPhone === me).sort((a, b) => String(b.requestedAt || b.bookedAt || '').localeCompare(String(a.requestedAt || a.bookedAt || '')));
+  if (!mine.length) { container.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No bookings yet. Tap "Request booking" on a service.</p>'; return; }
+  container.innerHTML = mine.map(b => {
+    const st = bookingStatusOf(b), stage = reminderStage(b);
+    const btns = [];
+    if (st === 'pending') {
+      btns.push(`<button type="button" class="btn-sm-action" onclick="messageStudentAbout(${b.id})">💬 Message student</button>`);
+      btns.push(`<button type="button" class="btn-sm-action" onclick="cancelBooking(${b.id})">Cancel request</button>`);
+    } else if (st === 'confirmed') {
+      if (stage) btns.push(reminderSent(b, stage, 'student') ? '<span class="muted" style="font-size:.8rem">✓ Reminder sent</span>' : `<button type="button" class="btn-sm-action" onclick="sendReminder(${b.id},'student')">⏰ Remind student</button>`);
+      btns.push(`<button type="button" class="btn-sm-action" onclick="messageStudentAbout(${b.id})">💬 Message student</button>`);
+      btns.push(`<button type="button" class="btn-sm-action" onclick="cancelBooking(${b.id})">Cancel booking</button>`);
+    } else if (b.studentPhone) {
+      btns.push(`<button type="button" class="btn-sm-action" onclick="rebookStudent('${b.studentPhone}', ${JSON.stringify(b.studentName)}, ${JSON.stringify(b.serviceType)})">Rebook on WhatsApp</button>`);
+    }
+    return `
+    <div class="booking-item">
+      <div>
+        <strong>${escapeHtml(b.serviceType)}</strong>
+        <span style="color:var(--text-muted);font-size:0.85rem;"> with ${escapeHtml(b.studentName)}</span> ${bookingPill(b)}
+        <div style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;">${whenText(b)} · ${priceText(b.price)}</div>
+        ${st === 'confirmed' && stage ? `<div style="font-size:.8rem;margin-top:4px;color:var(--primary);font-weight:600;">⏰ ${stage === 'h2' ? 'Starts within 2 hours' : 'Starts within 24 hours'}</div>` : ''}
+        ${st === 'pending' ? '<div style="font-size:.8rem;margin-top:4px;color:var(--text-muted);">The slot is held for you for up to ' + BOOKING_HOLD_HOURS + ' hours while the student replies.</div>' : ''}
+        ${btns.length ? `<div class="slot-actions" style="margin-top:6px;">${btns.join(' ')}</div>` : ''}
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);">${new Date(b.requestedAt || b.bookedAt || Date.now()).toLocaleDateString('en-KE')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- Student: requests waiting + upcoming ----------
+function renderStudentBookings() {
+  const box = document.getElementById('studentBookings');
+  if (!box) return;
+  expireStaleRequests();
+  const me = myPhone();
+  const mine = getBookings().filter(b => b.studentPhone === me);
+  const pend = mine.filter(b => b.status === 'pending').sort((a, b) => String(a.requestedAt || '').localeCompare(String(b.requestedAt || '')));
+  const up = mine.filter(b => b.status === 'confirmed').sort((a, b) => bookingStartMs(a) - bookingStartMs(b));
+  const past = mine.filter(b => b.status !== 'pending' && b.status !== 'confirmed').slice(0, 5);
+  const badge = document.getElementById('bookingReqCount');
+  if (badge) badge.textContent = pend.length ? pend.length + ' waiting' : '';
+  const line = b => `<strong>${escapeHtml(b.serviceType)}</strong> · ${escapeHtml(b.clientName)} (${formatPhone(b.clientPhone)})<div style="font-size:.82rem;color:var(--text-muted);margin-top:2px;">${whenText(b)} · ${priceText(b.price)}</div>`;
+  let html = '<h3 style="font-size:1rem;margin:0 0 8px">⏳ Requests waiting for you</h3>';
+  html += pend.length ? pend.map(b => {
+    const left = Math.max(0, Math.ceil(BOOKING_HOLD_HOURS - (Date.now() - new Date(b.requestedAt || Date.now()).getTime()) / 36e5));
+    return `<div class="booking-item"><div>${line(b)}<div style="font-size:.78rem;color:var(--text-muted);margin-top:2px;">Reply within ~${left}h or the slot opens again.</div>
+      <div class="slot-actions" style="margin-top:6px"><button type="button" class="btn-sm-action" onclick="respondBooking(${b.id}, true)">✅ Accept</button> <button type="button" class="btn-sm-action" onclick="respondBooking(${b.id}, false)">❌ Decline</button></div></div></div>`;
+  }).join('') : '<p class="muted" style="font-size:.88rem">No requests waiting.</p>';
+  html += '<h3 style="font-size:1rem;margin:16px 0 8px">✅ Upcoming confirmed bookings</h3>';
+  html += up.length ? up.map(b => {
+    const stage = reminderStage(b);
+    return `<div class="booking-item"><div>${line(b)} ${stage ? `<div style="font-size:.8rem;margin-top:4px;color:var(--primary);font-weight:600;">⏰ ${stage === 'h2' ? 'Starts within 2 hours' : 'Starts within 24 hours'}</div>` : ''}
+      <div class="slot-actions" style="margin-top:6px"><button type="button" class="btn-sm-action" onclick="messageClientConfirmed(${b.id})">💬 Tell client it's confirmed</button>
+      ${stage ? (reminderSent(b, stage, 'client') ? '<span class="muted" style="font-size:.8rem">✓ Reminder sent</span>' : `<button type="button" class="btn-sm-action" onclick="sendReminder(${b.id},'client')">⏰ Remind client</button>`) : ''}
+      <button type="button" class="btn-sm-action" onclick="cancelBooking(${b.id})">Cancel</button></div></div></div>`;
+  }).join('') : '<p class="muted" style="font-size:.88rem">No confirmed bookings yet.</p>';
+  if (past.length) html += '<h3 style="font-size:.95rem;margin:16px 0 6px;color:var(--text-muted)">Earlier</h3>' + past.map(b => `<div style="font-size:.84rem;color:var(--text-muted);margin-bottom:4px">${escapeHtml(b.serviceType)} · ${escapeHtml(b.clientName)} · ${whenText(b)} ${bookingPill(b)}</div>`).join('');
+  box.innerHTML = html;
+}
+
+// ---------- Follow a student or a service; get told when a new slot opens ----------
+const followSeenKey = () => 'glowup_follow_seen_' + myPhone();
+function isFollowing(kind, val) { const me = myPhone(); return getFollows().some(f => f.clientPhone === me && f.kind === kind && f.value === val); }
+function toggleFollowEl(el) { toggleFollow(el.dataset.follow, el.dataset.val, el.dataset.label || ''); }
+function toggleFollow(kind, val, label) {
+  if (myRole() !== 'client') return;
+  const me = myPhone(); let l = getFollows();
+  const ex = l.find(f => f.clientPhone === me && f.kind === kind && f.value === val);
+  if (ex) { l = l.filter(f => f.id !== ex.id); showToast('Unfollowed ' + (label || val)); }
+  else {
+    const now = new Date().toISOString();
+    l.unshift({ id: Date.now(), clientPhone: me, clientName: sessionStorage.getItem('fullName') || '', kind, value: val, label: label || val, createdAt: now });
+    if (!localStorage.getItem(followSeenKey())) localStorage.setItem(followSeenKey(), now);
+    showToast('Following ' + (label || val) + ' — we will alert you when a new slot opens');
+  }
+  saveFollows(l);
+  renderClientList(); renderFollows();
+}
+function computeFollowAlerts() {
+  const me = myPhone(), fl = getFollows().filter(f => f.clientPhone === me);
+  if (!fl.length) return [];
+  const seen = localStorage.getItem(followSeenKey()) || '', T = todayISO();
+  return getServices().filter(s => {
+    if (!slotIsLive(s) || (s.status || 'available') !== 'available' || (s.date && s.date < T)) return false;
+    const stamp = s.approvedAt || s.createdAt || '';
+    if (!stamp || stamp <= seen) return false;
+    return fl.some(f => stamp > f.createdAt && ((f.kind === 'student' && (s.whatsapp || s.studentPhone) === f.value) || (f.kind === 'service' && s.serviceType === f.value)));
+  });
+}
+function dismissFollowAlerts() { localStorage.setItem(followSeenKey(), new Date().toISOString()); renderFollows(); renderClientList(); }
+function renderFollows() {
+  const box = document.getElementById('followsPanel');
+  if (!box) return;
+  const me = myPhone(), fl = getFollows().filter(f => f.clientPhone === me), al = computeFollowAlerts();
+  let html = '';
+  if (al.length) {
+    html += `<div class="follow-alert" style="background:var(--primary-light);border:1px solid var(--primary);border-radius:12px;padding:12px 14px;margin-bottom:12px">
+      <strong>🔔 ${al.length} new slot${al.length > 1 ? 's' : ''} from people and services you follow</strong>
+      ${al.slice(0, 4).map(s => `<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap"><span style="font-size:.88rem">${escapeHtml(s.serviceType)} · ${escapeHtml(s.studentName)} · ${formatServiceDate(s.date)} ${formatTime(s.startTime)} · ${slotPriceText(s)}</span><button type="button" class="btn-sm-action" onclick="requestBooking(${s.id})">Request booking</button></div>`).join('')}
+      <button type="button" class="btn-sm-action" style="margin-top:10px" onclick="dismissFollowAlerts()">Mark as seen</button></div>`;
+  }
+  html += fl.length
+    ? '<div style="display:flex;flex-wrap:wrap;gap:8px">' + fl.map(f => `<span class="status-pill status-done" style="display:inline-flex;gap:6px;align-items:center">${f.kind === 'student' ? '👩‍🎓' : '💅'} ${escapeHtml(f.label || f.value)} <button type="button" data-follow="${f.kind}" data-val="${escapeHtml(f.value)}" data-label="${escapeHtml(f.label || '')}" onclick="toggleFollowEl(this)" style="background:none;border:0;cursor:pointer;color:inherit" aria-label="Unfollow">✕</button></span>`).join('') + '</div>'
+    : '<p class="muted" style="font-size:.88rem">Tap <b>☆ Follow</b> on a student or service and we will tell you the moment a new slot opens.</p>';
+  box.innerHTML = html;
+}
+
+// ---------- Alerts on this phone (bookings, reminders, new slots) ----------
+function checkDeviceAlerts() {
+  const role = myRole(), me = myPhone();
+  if (!me || !('Notification' in window) || Notification.permission !== 'granted') return;
+  let seen; try { seen = new Set(JSON.parse(localStorage.getItem('glowup_notified') || '[]')); } catch { seen = new Set(); }
+  let ch = false;
+  const fire = (key, title, body, url) => { if (!seen.has(key)) { seen.add(key); ch = true; notifyDevice(title, body, key, url); } };
+  const recent = iso => !iso || Date.now() - new Date(iso).getTime() < 48 * 36e5;
+  const bl = getBookings();
+  if (role === 'student') {
+    bl.filter(b => b.studentPhone === me).forEach(b => {
+      if (b.status === 'pending') fire('req' + b.id, '📥 New booking request', `${b.clientName} wants ${b.serviceType} — ${whenText(b)}`, 'student.html');
+      const st = reminderStage(b); if (st) fire('rem' + b.id + st, '⏰ Upcoming booking', `${b.serviceType} with ${b.clientName} — ${whenText(b)}`, 'student.html');
+    });
+  } else if (role === 'client') {
+    bl.filter(b => b.clientPhone === me).forEach(b => {
+      if (b.status === 'confirmed' && recent(b.confirmedAt)) fire('ok' + b.id, '✅ Booking confirmed', `${b.serviceType} with ${b.studentName} — ${whenText(b)}`, 'client.html');
+      if (b.status === 'declined' && recent(b.respondedAt)) fire('no' + b.id, 'Booking declined', `${b.studentName} could not take ${b.serviceType}. Try another slot.`, 'client.html');
+      const st = reminderStage(b); if (st) fire('rem' + b.id + st, '⏰ Upcoming booking', `${b.serviceType} with ${b.studentName} — ${whenText(b)}`, 'client.html');
+    });
+    computeFollowAlerts().forEach(s => fire('slot' + s.id, '🔔 New slot you follow', `${s.serviceType} by ${s.studentName} — ${formatServiceDate(s.date)} ${formatTime(s.startTime)}`, 'client.html'));
+  }
+  if (ch) localStorage.setItem('glowup_notified', JSON.stringify([...seen].slice(-300)));
+}
+// Once a minute: release stale holds, refresh countdowns, fire alerts.
+function liveTick() {
+  const role = myRole(); if (role !== 'student' && role !== 'client') return;
+  const ch = expireStaleRequests();
+  if (role === 'client') reconcileMyBookings();
+  ['renderMyBookings', 'renderStudentBookings'].forEach(n => { if (typeof window[n] === 'function') try { window[n](); } catch (e) {} });
+  if (ch) cloudRerender();
+  checkDeviceAlerts();
+}
+if (typeof document !== 'undefined') {
+  setInterval(liveTick, 60000);
+  document.addEventListener('DOMContentLoaded', () => setTimeout(liveTick, 1500));
+}
+
+function rebookStudent(phone, name, serviceType) {
+  const clientName = sessionStorage.getItem('fullName') || 'Client';
+  const clientPhone = sessionStorage.getItem('phone') || '';
+  const msg = encodeURIComponent(
+    `Hello ${name}! 👋\n\nI am ${clientName} and I would like to book again:\n✨ Service: ${serviceType}\n` +
+    (clientPhone ? `📱 My number: ${formatPhone(clientPhone)}\n` : '') +
+    `\nPlease share your next free slot. Thank you!\n(GlowUp Ruiru)`
+  );
+  window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+}
+
+
+// Portfolio upload (max 3 photos, stored as compressed data URLs)
+function handlePortfolioFiles(fileList) {
+  const phone = sessionStorage.getItem('phone');
+  if (!phone || sessionStorage.getItem('role') !== 'student') return;
+  const files = Array.from(fileList || []).slice(0, 3);
+  if (!files.length) return;
+  const existing = getPortfolio(phone);
+  const remaining = 3 - existing.length;
+  if (remaining <= 0) {
+    showToast('Maximum 3 photos. Remove one first.', 'error');
+    return;
+  }
+  const toRead = files.slice(0, remaining);
+  let done = 0;
+  const added = [];
+  toRead.forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      compressImageDataUrl(reader.result, 400, 0.7, function (small) {
+        added.push(small);
+        done++;
+        if (done >= toRead.length) {
+          updateUser(phone, { portfolio: existing.concat(added).slice(0, 3) });
+          renderPortfolioPreview();
+          showToast('Photo(s) added to portfolio');
+        }
+      });
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function compressImageDataUrl(dataUrl, maxW, quality, cb) {
+  const img = new Image();
+  img.onload = function () {
+    const scale = Math.min(1, maxW / img.width);
+    const w = Math.round(img.width * scale);
+    const h = Math.round(img.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    cb(canvas.toDataURL('image/jpeg', quality));
+  };
+  img.onerror = function () { cb(dataUrl); };
+  img.src = dataUrl;
+}
+
+function renderPortfolioPreview() {
+  const box = document.getElementById('portfolioPreview');
+  if (!box) return;
+  const phone = sessionStorage.getItem('phone');
+  const photos = getPortfolio(phone);
+  if (!photos.length) {
+    box.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">No photos yet. Upload 1–3 of your best work.</p>';
+    return;
+  }
+  box.innerHTML = photos.map((src, i) =>
+    `<div class="portfolio-preview-item"><img src="${src}" alt="Work ${i + 1}"><button type="button" class="delete-btn" onclick="removePortfolioPhoto(${i})" title="Remove">×</button></div>`
+  ).join('');
+}
+
+function removePortfolioPhoto(index) {
+  const phone = sessionStorage.getItem('phone');
+  const photos = getPortfolio(phone).filter((_, i) => i !== index);
+  updateUser(phone, { portfolio: photos });
+  renderPortfolioPreview();
+  showToast('Photo removed');
+}
+
+function showRequestForm() {
+  const sec = document.getElementById('requestSection');
+  if (sec) { sec.style.display = 'block'; sec.scrollIntoView({ behavior: 'smooth' }); }
+}
+
+// ---------- Ratings Modal ----------
+let pendingRatingStudent = '';
+let selectedStars = 0;
+
+function openRatingModal(studentName) {
+  if (!studentName) return;
+  pendingRatingStudent = studentName;
+  selectedStars = 0;
+  const modal = document.getElementById('ratingModal');
+  if (!modal) {
+    alert('Rating form not found. Please refresh the page.');
+    return;
+  }
+  const nameEl = document.getElementById('ratingStudentName');
+  if (nameEl) nameEl.textContent = 'How was your experience with ' + studentName + '?';
+  const commentEl = document.getElementById('ratingComment');
+  if (commentEl) commentEl.value = '';
+  updateStarPicker(0);
+  modal.style.display = 'flex';
+  // Ensure star clicks work every time modal opens
+  setupStarPicker();
+}
+
+function closeRatingModal() {
+  const modal = document.getElementById('ratingModal');
+  if (modal) modal.style.display = 'none';
+  pendingRatingStudent = '';
+  selectedStars = 0;
+}
+
+function setupStarPicker() {
+  const picker = document.getElementById('starPicker');
+  if (!picker) return;
+  // Use onclick so it always works (no duplicate listener issues)
+  picker.querySelectorAll('span').forEach(span => {
+    span.onclick = function () {
+      selectedStars = parseInt(this.getAttribute('data-v'), 10);
+      updateStarPicker(selectedStars);
+    };
+  });
+}
+
+function updateStarPicker(n) {
+  const picker = document.getElementById('starPicker');
+  if (!picker) return;
+  picker.querySelectorAll('span').forEach(span => {
+    const v = parseInt(span.getAttribute('data-v'), 10);
+    if (v <= n) {
+      span.classList.add('active');
+      span.style.color = 'var(--star)';
+    } else {
+      span.classList.remove('active');
+      span.style.color = '';
+    }
+  });
+}
+
+function submitRating() {
+  if (!pendingRatingStudent) {
+    showToast('No student selected.', 'error');
+    return;
+  }
+  if (selectedStars < 1) {
+    showToast('Please select 1–5 stars.', 'error');
+    return;
+  }
+  const comment = (document.getElementById('ratingComment')?.value || '').trim();
+  const ratings = getRatings();
+  ratings.unshift({
+    id: Date.now(),
+    studentName: pendingRatingStudent,
+    stars: selectedStars,
+    comment,
+    clientName: sessionStorage.getItem('fullName') || 'Anonymous',
+    createdAt: new Date().toISOString()
+  });
+  saveRatings(ratings);
+  closeRatingModal();
+  if (typeof renderClientList === 'function') renderClientList();
+  showToast('Thank you for your rating! ⭐');
+}
+
+// Close modal when clicking outside the box
+document.addEventListener('click', function (e) {
+  const modal = document.getElementById('ratingModal');
+  if (modal && e.target === modal) closeRatingModal();
+});
+
+// ---------- STUDENT: Availability Calendar ----------
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth(); // 0-indexed
+
+function changeCalendarMonth(delta) {
+  calMonth += delta;
+  if (calMonth > 11) {
+    calMonth = 0;
+    calYear++;
+  } else if (calMonth < 0) {
+    calMonth = 11;
+    calYear--;
+  }
+  renderStudentCalendar();
+}
+
+function renderStudentCalendar() {
+  const container = document.getElementById('studentCalendar');
+  const label = document.getElementById('calMonthLabel');
+  if (!container) return;
+
+  const myPhone = sessionStorage.getItem('phone');
+  const myServices = getServices().filter(s =>
+    (s.whatsapp === myPhone || s.studentPhone === myPhone) && s.date
+  );
+  const freeDays = new Set(myServices.map(s => s.date));
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+  if (label) label.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+  const firstDay = new Date(calYear, calMonth, 1);
+  const startWeekday = firstDay.getDay(); // 0 = Sun
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  let html = '<div class="cal-weekdays">';
+  ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+    html += `<div class="cal-weekday">${d}</div>`;
+  });
+  html += '</div><div class="cal-days">';
+
+  for (let i = 0; i < startWeekday; i++) {
+    html += '<div class="cal-day empty"></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const isToday = dateStr === todayStr;
+    const hasFree = freeDays.has(dateStr);
+    const isPast = dateStr < todayStr;
+    let cls = 'cal-day';
+    if (isToday) cls += ' today';
+    if (hasFree) cls += ' has-free';
+    if (isPast) cls += ' past';
+    const slots = myServices.filter(s => s.date === dateStr);
+    const title = slots.length
+      ? slots.map(s => `${s.serviceType} ${formatTime(s.startTime)}–${formatTime(s.endTime)}`).join('\n')
+      : 'Click to mark free';
+    html += `<div class="${cls}" data-date="${dateStr}" title="${escapeHtml(title)}" onclick="selectCalendarDate('${dateStr}')">
+      <span class="cal-day-num">${day}</span>
+      ${hasFree ? `<span class="cal-dot"></span>` : ''}
+    </div>`;
+  }
+
+  html += '</div>';
+  if (freeDays.size === 0) {
+    html += '<p class="cal-empty-hint">No days marked yet. Click any future day to set the date, then fill in your free times in the form above.</p>';
+  } else {
+    html += `<p class="cal-empty-hint">${freeDays.size} day(s) with free slots this month (highlighted).</p>`;
+  }
+  container.innerHTML = html;
+}
+
+function selectCalendarDate(dateStr) {
+  const dateInput = document.getElementById('serviceDate');
+  if (dateInput) {
+    dateInput.value = dateStr;
+    dateInput.focus();
+  }
+  // Scroll form into view on mobile
+  const form = document.getElementById('addServiceForm');
+  if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('Date set to ' + dateStr + ' — choose times and save');
+}
+
+
+// =====================================================================
+// ---------- GlowUp AI Assistant (Role-Aware Smart Helper) ----------
+// =====================================================================
+(function initGlowUpAI() {
+  let isThinking = false;
+
+  function setupWidget() {
+    if (document.getElementById('glowupAiFab')) return;
+
+    const role = sessionStorage.getItem('role') || 'guest';
+    const userName = sessionStorage.getItem('fullName') || '';
+
+    // Create Floating Button
+    const fab = document.createElement('button');
+    fab.id = 'glowupAiFab';
+    fab.className = 'ai-fab';
+    fab.type = 'button';
+    fab.setAttribute('aria-label', 'Open GlowUp AI Assistant');
+    fab.innerHTML = `✨ Ask GlowUp AI <span class="ai-fab-badge">AI</span>`;
+    fab.addEventListener('click', function () {
+      window.toggleAiPanel();
+    });
+
+    // Create Chat Panel
+    const panel = document.createElement('div');
+    panel.id = 'glowupAiPanel';
+    panel.className = 'ai-panel';
+    panel.innerHTML = `
+      <div class="ai-header">
+        <div class="ai-header-title">
+          <div class="ai-avatar">✦</div>
+          <div>
+            <h4>GlowUp AI Assistant</h4>
+            <span>Beauty & Booking Helper · Ruiru</span>
+          </div>
+        </div>
+        <button type="button" class="ai-close" id="aiCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="ai-messages" id="aiMessages"></div>
+      <div class="ai-chips" id="aiChips"></div>
+      <form class="ai-input-row" id="aiForm">
+        <input type="text" id="aiInput" placeholder="Ask about services, slots, styles..." autocomplete="off" maxlength="300">
+        <button type="submit" class="ai-send-btn" id="aiSendBtn">Send</button>
+      </form>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    // Close button
+    document.getElementById('aiCloseBtn').addEventListener('click', function () {
+      window.toggleAiPanel();
+    });
+
+    // Role-specific quick chips & greeting
+    const chipsEl = document.getElementById('aiChips');
+    let chips = [];
+    let greeting = '';
+
+    if (role === 'client') {
+      greeting = `Hi ${escapeHtml(userName.split(' ')[0] || 'there')}! 👋 I'm your <strong>GlowUp AI Assistant</strong>. Ask me what services are free right now, who is top-rated, or what beauty treatment suits you!`;
+      chips = ['Available slots today', 'Top rated students', 'Hair & braids advice', 'Location & pricing'];
+    } else if (role === 'student') {
+      greeting = `Hey ${escapeHtml(userName.split(' ')[0] || 'stylist')}! 💅 Need help writing attractive slot notes, checking your ratings, or planning your calendar? Ask me anything!`;
+      chips = ['My slots & rating', 'Write service notes', 'Popular services in Ruiru', 'How to get 5★'];
+    } else if (role === 'admin') {
+      greeting = `Welcome Admin! 📊 Ask me for a quick summary of registered students, posted slots, or top performers.`;
+      chips = ['System summary', 'Top rated students', 'Active slots count'];
+    } else {
+      greeting = `Karibu to <strong>GlowUp Ruiru</strong>! ✨ I can help you log in as a Client or Student, check available beauty services, or answer questions about our Ruiru salon.`;
+      chips = ['How do I book?', 'What services are offered?', 'Where are you located?'];
+    }
+
+    setChips(chips.concat(chipsFor(role)).filter((v,i,a)=>a.indexOf(v)===i));
+
+    appendAiMessage('bot', greeting);
+
+    document.getElementById('aiForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (isThinking) return;
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      handleUserAiQuery(text);
+    });
+  }
+
+  window.toggleAiPanel = function() {
+    const panel = document.getElementById('glowupAiPanel');
+    if (!panel) return;
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open')) {
+      setTimeout(() => document.getElementById('aiInput')?.focus(), 120);
+    }
+  };
+
+  // Keep global for any remaining inline calls / action buttons in replies
+  window.sendAiQuick = function(text) {
+    if (isThinking) return;
+    handleUserAiQuery(text);
+  };
+
+  window.aiApplyFilter = function(serviceName) {
+    const filterEl = document.getElementById('filterService');
+    if (filterEl) {
+      filterEl.value = serviceName;
+      if (typeof renderClientList === 'function') renderClientList();
+      filterEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Filtered: ' + serviceName);
+    }
+  };
+
+  window.aiFillStudentNote = function(serviceType, noteText) {
+    const svcEl = document.getElementById('serviceType');
+    const noteEl = document.getElementById('notes');
+    if (svcEl && serviceType) svcEl.value = serviceType;
+    if (noteEl) noteEl.value = noteText;
+    svcEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Note added to your form');
+  };
+
+  function appendAiMessage(sender, htmlText) {
+    const box = document.getElementById('aiMessages');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + sender;
+    div.innerHTML = htmlText;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function showTyping() {
+    const box = document.getElementById('aiMessages');
+    if (!box) return null;
+    const div = document.createElement('div');
+    div.className = 'ai-msg bot ai-typing';
+    div.id = 'aiTypingIndicator';
+    div.innerHTML = `<span class="typing-dots"><span></span><span></span><span></span></span>`;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('aiTypingIndicator');
+    if (el) el.remove();
+  }
+
+  const ctx = { topic: null, service: null, pending: null, turns: 0 };
+  const KW = { 'Manicure': ['manicure'], 'Pedicure': ['pedicure'], 'Gel Nails': ['gel'], 'Hair Braiding': ['braid'], 'Hair Styling / Blowdry': ['blowdry', 'blow dry', 'styling'], 'Locs / Dreadlocks': ['loc', 'dread'], 'Facial Treatment': ['facial'], 'Makeup Application': ['makeup', 'make up'], 'Waxing': ['wax'], 'Eyebrow Threading': ['brow', 'thread'], 'Massage / Spa': ['massage', 'spa'], 'Shaving for Men': ['shav'] };
+  const NOTES = { 'Hair Braiding': 'Arrive 10 mins early with washed, detangled hair. Bring your preferred extensions.', 'Manicure': 'Come with clean, bare nails. Tell me your preferred shape and colour.', 'Gel Nails': 'Remove old polish beforehand. Gel lasts 2–3 weeks.', 'Makeup Application': 'Come with a clean, moisturised face. Bring a photo of the look you love.', 'Facial Treatment': 'Come without makeup. Tell me about any skin allergies.' };
+  const has = (q, ...w) => w.some(x => q.includes(x));
+  const svcOf = q => { for (const [n, k] of Object.entries(KW)) if (has(q, ...k)) return n; return null; };
+  const chipsFor = r => ({ client: ['Available slots today', 'Top rated students', 'Any manicure slots?', 'How do I book?'], student: ['My slots & rating', 'Write service notes', 'How to get 5★', 'Popular services'], admin: ['System summary', 'Who is pending approval?', 'Busiest service', 'Top rated students'], guest: ['How do I book?', 'I forgot my number', 'What services are offered?', 'Where are you located?'] }[r] || []);
+  function setChips(list) {
+    const el = document.getElementById('aiChips'); if (!el) return;
+    el.innerHTML = '';
+    list.slice(0, 4).forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ai-chip'; b.textContent = c; b.onclick = e => { e.preventDefault(); handleUserAiQuery(c); }; el.appendChild(b); });
+  }
+  window.aiBook = id => { if (typeof bookWhatsApp === 'function') bookWhatsApp(id); };
+  function slotList(list, role) {
+    return list.slice(0, 4).map(s => `• <strong>${escapeHtml(s.serviceType)}</strong> by ${escapeHtml(s.studentName)} — ${formatServiceDate(s.date)}, ${formatTime(s.startTime)}–${formatTime(s.endTime)} (${slotPriceText(s)})${role === 'client' ? ` <button type="button" class="ai-action-btn" onclick="aiBook(${s.id})">Book</button>` : ''}`).join('<br>');
+  }
+  function handleUserAiQuery(rawText) {
+    if (isThinking) return;
+    isThinking = true;
+    const sendBtn = document.getElementById('aiSendBtn');
+    if (sendBtn) sendBtn.disabled = true;
+    appendAiMessage('user', escapeHtml(rawText));
+    showTyping();
+    const reply = generateAiReply(rawText);
+    const delay = 350 + Math.min(reply.html.length * 3, 900);
+    setTimeout(() => {
+      hideTyping();
+      appendAiMessage('bot', reply.html);
+      setChips(reply.chips && reply.chips.length ? reply.chips : chipsFor(sessionStorage.getItem('role') || 'guest'));
+      ctx.turns++;
+      isThinking = false;
+      if (sendBtn) sendBtn.disabled = false;
+      document.getElementById('aiInput')?.focus();
+    }, delay);
+  }
+
+  function generateAiReply(query) {
+    const q = query.toLowerCase().trim();
+    const role = sessionStorage.getItem('role') || 'guest';
+    const first = (sessionStorage.getItem('fullName') || '').split(' ')[0];
+    const services = getServices(), students = getUsers().filter(u => u.role === 'student');
+    const T = new Date().toISOString().slice(0, 10);
+    const tomorrow = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    const open = services.filter(s => (s.status || 'available') === 'available' && slotIsLive(s) && (!s.date || s.date >= T) && (getUserByPhone(s.whatsapp)?.approved !== false));
+    const R = (html, chips, topic) => { ctx.topic = topic || ctx.topic; return { html, chips }; };
+
+    // short follow-ups ("yes", "more", "ok") use memory of the last topic
+    if (/^(yes|yeah|yep|ok|okay|sure|more|go on|continue|and\??)$/.test(q) && ctx.topic) {
+      if (ctx.topic === 'slots') return R(open.length > 4 ? `More slots:<br>${slotList(open.slice(4), role)}` : 'That is all the open slots right now. Want me to filter by a service?', ['Any manicure slots?', 'Hair & braids advice'], 'slots');
+      return R(`Happy to go deeper — what exactly would you like to know about ${ctx.topic}?`, chipsFor(role));
+    }
+    if (has(q, 'thank', 'asante')) return R(`You're welcome${first ? ', ' + escapeHtml(first) : ''}! 💖 Anything else?`, chipsFor(role));
+    if (/^(hi|hello|hey|habari|jambo|sasa|mambo)\b/.test(q)) return R(`Hello${first ? ' ' + escapeHtml(first) : ''}! 👋 What can I help you with?`, chipsFor(role));
+    if (/^(bye|goodbye|see you)/.test(q)) return R('Bye for now! Stay glowing ✨', []);
+    if (has(q, 'who are you', 'what can you do', 'help me', 'what do you do')) return R(`I'm GlowUp AI ✦ I know your live slots, ratings and students on this device. Ask me things like <em>"any manicure slots?"</em>, <em>"rating of Jane"</em> or <em>"slots tomorrow"</em>.`, chipsFor(role));
+
+    // forgot phone number
+    if (has(q, 'forgot') && has(q, 'number', 'phone') || has(q, 'lost my number', 'recover number', 'which number')) {
+      return R(`Student accounts are created by the admin. Ask the admin for your login details — see <a href="forgot.html" style="color:var(--primary);font-weight:600;">Contact admin</a>.`, ['I forgot my password'], 'account');
+    }
+    if (has(q, 'forgot', 'reset') && has(q, 'password')) return R(`Passwords are set and reset by the admin. <a href="forgot.html" style="color:var(--primary);font-weight:600;">Message the admin</a> to get yours.`, [], 'account');
+
+    // a specific student by name
+    const who = students.find(u => u.fullName.toLowerCase().split(' ').some(p => p.length > 2 && q.includes(p)));
+    if (who && has(q, 'rating', 'rate', 'slot', 'about', 'who', 'is', 'free', 'available', 'review')) {
+      const r = getStudentRating(who.fullName), mine = open.filter(s => s.whatsapp === who.phone);
+      return R(`💁 <strong>${escapeHtml(who.fullName)}</strong><br>${r.count ? `⭐ ${r.avg.toFixed(1)} from ${r.count} review(s)` : 'New stylist — no reviews yet'}<br>${mine.length ? `Open slots:<br>${slotList(mine, role)}` : 'No open slots right now.'}`, ['Top rated students', 'Available slots today'], 'student');
+    }
+    // service-specific slots
+    const sv = svcOf(q) || (has(q, 'it', 'that', 'those') && ctx.service);
+    if (sv && has(q, 'slot', 'available', 'free', 'any', 'book', 'who', 'when', 'it', 'that')) {
+      ctx.service = sv; const m = open.filter(s => s.serviceType === sv);
+      return R(m.length ? `✨ <strong>${m.length}</strong> open ${escapeHtml(sv)} slot(s):<br>${slotList(m, role)}` : `No open <strong>${escapeHtml(sv)}</strong> slots right now. Check back soon or try another service.`, ['Available slots today', 'Top rated students'], 'slots');
+    }
+    if (sv) ctx.service = sv;
+
+    if (has(q, 'how do i book', 'how to book') || (has(q, 'book') && has(q, 'how'))) return R(`To book:<br>1. Log in as <strong>Client</strong> (name + phone)<br>2. Browse open slots<br>3. Tap <strong>Request booking</strong> — the slot is held for you<br>4. The student <strong>accepts</strong> and the slot is locked to you. You get a reminder before it starts.`, ['Available slots today', 'Where are you located?'], 'booking');
+    if (has(q, 'login', 'log in', 'register', 'account', 'sign in', 'password')) return R(`• <strong>Client:</strong> name + phone, no password<br>• <strong>Student:</strong> the admin creates your account — log in with the phone/admission number and password they give you<br>• <strong>Admin:</strong> use the Admin tab<br>Forgot something? I can help with that too.`, ['I forgot my number', 'I forgot my password'], 'account');
+    if (has(q, 'where', 'location', 'direction', 'ruiru')) return R(`📍 <strong>VX25+XJ, Ruiru, Kenya</strong>. See the <a href="policy.html" style="color:var(--primary)">rules & map</a>.`, ['How do I book?'], 'location');
+    if (has(q, 'price', 'cost', 'how much', 'pay')) return R('✨ The admin sets the price for each service — it is shown on every slot card as <strong>FREE</strong> or a KES amount.', ['Available slots today'], 'price');
+
+    if (has(q, 'tomorrow')) { const m = open.filter(s => s.date === tomorrow); return R(m.length ? `📅 Tomorrow:<br>${slotList(m, role)}` : 'Nothing posted for tomorrow yet.', ['Available slots today'], 'slots'); }
+    if (has(q, 'my slot', 'my rating', 'my booking') || (role === 'student' && has(q, 'slot', 'rating'))) {
+      const ph = sessionStorage.getItem('phone'), mine = services.filter(s => (s.whatsapp === ph) && (!s.date || s.date >= T)), r = getStudentRating(sessionStorage.getItem('fullName'));
+      return R(`You have <strong>${mine.length}</strong> upcoming slot(s). ${r.count ? `Rating: ⭐ ${r.avg.toFixed(1)} (${r.count})` : 'No reviews yet — your first one is coming!'}${mine.length ? '<br>' + mine.slice(0, 3).map(s => `• ${escapeHtml(s.serviceType)} ${formatServiceDate(s.date)} ${formatTime(s.startTime)}`).join('<br>') : ''}`, ['Write service notes', 'How to get 5★'], 'slots');
+    }
+    if (has(q, 'slot', 'available', 'free', 'today', 'open')) {
+      if (!open.length) return R(`No open slots are posted right now. ${role === 'client' ? 'Use <strong>Request a Service</strong> on the page.' : 'Check back soon.'}`, ['How do I book?'], 'slots');
+      return R(`There are <strong>${open.length}</strong> open slot(s):<br>${slotList(open, role)}${open.length > 4 ? '<br><em>Say "more" to see the rest.</em>' : ''}`, ['Top rated students', 'Any manicure slots?'], 'slots');
+    }
+    if (has(q, 'top', 'best', 'rated', 'summary', 'report', 'leaderboard', 'overview')) {
+      if (!students.length) return R('No students registered yet. Rankings will appear once they sign up and get rated.', [], 'ranking');
+      const rk = students.map(u => ({ n: u.fullName, ...getStudentRating(u.fullName) })).sort((a, b) => b.avg - a.avg || b.count - a.count).slice(0, 3).map((r, i) => `${i + 1}. <strong>${escapeHtml(r.n)}</strong> — ${r.count ? '⭐ ' + r.avg.toFixed(1) + ' (' + r.count + ')' : 'new stylist'}`).join('<br>');
+      const head = role === 'admin' ? `📊 <strong>Summary</strong><br>Students: <strong>${students.length}</strong> · Open slots: <strong>${open.length}</strong> · Ratings: <strong>${getRatings().length}</strong><br><br>` : '';
+      return R(`${head}⭐ <strong>Leaderboard</strong><br>${rk}`, role === 'admin' ? ['Who is pending approval?', 'Busiest service'] : ['Available slots today'], 'ranking');
+    }
+    if (has(q, 'note', 'write', '5★', '5 star', 'tip', 'get more')) {
+      const type = sv || ctx.service || 'Hair Braiding', note = NOTES[type] || 'Please arrive 10 mins early and message me on WhatsApp to confirm.';
+      const btn = role === 'student' ? `<br><button type="button" class="ai-action-btn" onclick='aiFillStudentNote(${JSON.stringify(type)}, ${JSON.stringify(note)})'>+ Put this in my form</button>` : '';
+      return R(`💡 Note idea for <strong>${escapeHtml(type)}</strong>:<br><em>${escapeHtml(note)}</em>${btn}<br><br>To earn 5★: be on time, keep tools clean, and post slots regularly.`, ['Write service notes', 'My slots & rating'], 'tips');
+    }
+    if (sv || has(q, 'hair', 'nail', 'skin', 'beauty')) {
+      const btn = role === 'client' && sv ? `<br><button type="button" class="ai-action-btn" onclick="aiApplyFilter('${sv}')">Filter: ${escapeHtml(sv)}</button>` : '';
+      return R(`${sv ? `✨ <strong>${escapeHtml(sv)}</strong> takes about ${Math.round((SERVICE_DURATION_MIN[sv] || 60))} min.` : 'Tell me which service — hair, nails, facial, makeup, waxing, massage?'} Want me to check open slots?${btn}`, [sv ? `Any ${sv.toLowerCase()} slots?` : 'Any manicure slots?', 'What services are offered?'], 'services');
+    }
+    if (has(q, 'service', 'offer', 'menu')) return R('We offer: Hair Braiding, Blowdry, Locs, Manicure, Pedicure, Gel Nails, Facial, Makeup, Waxing, Threading, Massage & Men’s Shaving.', ['Any manicure slots?', 'Available slots today'], 'services');
+    return R(`Hmm, I didn't quite get that 🤔 Try one of these, or ask about a service, a student's name, or a day.`, chipsFor(role));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupWidget);
+  } else {
+    setupWidget();
+  }
+})();
+
+
+
+function applyContactLinks() {
+  const n = getSalonWhatsapp();
+  document.querySelectorAll('[data-wa-salon]').forEach(a => {
+    if (n) { a.href = waLink(n, a.dataset.waText || ''); a.style.display = ''; }
+    else a.style.display = 'none';
+  });
+  document.querySelectorAll('[data-wa-salon-text]').forEach(el => { el.textContent = n ? formatPhone(n) : 'not set yet'; });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyContactLinks); else applyContactLinks();
+
+// ----- announcement banner -----
+const annLive = a => a.active !== false && (!a.expiresAt || a.expiresAt > new Date().toISOString());
+const ANN_ICON = { info: '📢', warn: '⚠️', promo: '🎉' };
+function dismissAnn(id) {
+  let d = []; try { d = JSON.parse(localStorage.getItem('glowup_ann_dismissed') || '[]'); } catch (e) {}
+  d.push(id); localStorage.setItem('glowup_ann_dismissed', JSON.stringify(d.slice(-50)));
+  renderAnnouncementBanner();
+}
+function renderAnnouncementBanner() {
+  const role = sessionStorage.getItem('role');
+  if (role !== 'student' && role !== 'client') return;
+  let box = $('annBanner');
+  if (!box) { const host = document.querySelector('main') || document.body; box = document.createElement('div'); box.id = 'annBanner'; host.insertBefore(box, host.firstChild); }
+  let dis = []; try { dis = JSON.parse(localStorage.getItem('glowup_ann_dismissed') || '[]'); } catch (e) {}
+  box.innerHTML = getAnnouncements().filter(a => annLive(a) && !dis.includes(a.id)).slice(0, 3).map(a =>
+    `<div class="ann ann-${a.kind}"><span>${ANN_ICON[a.kind] || '📢'} ${escapeHtml(a.text)}</span><button type="button" aria-label="Dismiss" onclick="dismissAnn(${a.id})">×</button></div>`).join('');
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAnnouncementBanner); else renderAnnouncementBanner();
+</script>
+  <script>initTheme();</script>
+</body>
+</html>
